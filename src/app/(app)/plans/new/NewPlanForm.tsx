@@ -15,9 +15,11 @@ const initial: CreatePlanState = {};
 export function NewPlanForm({
   defaultStartDate,
   recipes,
+  ingredients,
 }: {
   defaultStartDate: string;
   recipes: RecipeChoice[];
+  ingredients: { id: string; name: string }[];
 }) {
   const [state, action, pending] = useActionState(createPlan, initial);
   const [variety, setVariety] = useState(25);
@@ -62,6 +64,45 @@ export function NewPlanForm({
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="excluded" value={r.id} />
                 {r.title}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-medium">{f.require}</summary>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+          {recipes.map((r) => (
+            <li key={r.id}>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="required" value={r.id} />
+                {r.title}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-medium">{f.includeProducts}</summary>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+          {ingredients.map((i) => (
+            <li key={i.id}>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="include_ingredient" value={i.id} />
+                {i.name}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <details className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-medium">{f.excludeProducts}</summary>
+        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+          {ingredients.map((i) => (
+            <li key={i.id}>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="exclude_ingredient" value={i.id} />
+                {i.name}
               </label>
             </li>
           ))}

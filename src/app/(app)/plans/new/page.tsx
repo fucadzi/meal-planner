@@ -22,11 +22,17 @@ export default async function NewPlanPage() {
     .eq("is_active", true)
     .order("title");
   if (error) throw new Error(error.message);
+  const { data: ingredients, error: ingError } = await supabase
+    .from("ingredients")
+    .select("id, name")
+    .eq("user_id", user.id)
+    .order("name");
+  if (ingError) throw new Error(ingError.message);
 
   return (
     <>
       <h1 className="text-2xl font-semibold">{lv.plans.new}</h1>
-      <NewPlanForm defaultStartDate={nextMonday()} recipes={data} />
+      <NewPlanForm defaultStartDate={nextMonday()} recipes={data} ingredients={ingredients} />
     </>
   );
 }
