@@ -36,6 +36,7 @@ import { entryToApi } from "./api";
 import type { PlannerData } from "@/lib/plans/load";
 import { lv } from "@/messages/lv";
 import { btnCls, btnPrimaryCls, errorCls, inputCls } from "@/components/ui";
+import { RecipePreviewButton } from "../../recipes/RecipePreview";
 import { AlternativesSheet } from "./AlternativesSheet";
 import { savePlan } from "./actions";
 
@@ -290,6 +291,7 @@ export function PlanEditor({
               </button>
             </div>
             <div className="flex flex-wrap gap-1">
+              {e.recipeId && <RecipePreviewButton recipeId={e.recipeId} className={btn} />}
               <button type="button" className={btn} onClick={() => setSheet({ dayIndex: d, slot })}>
                 {lv.plans.editor.change}
               </button>

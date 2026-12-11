@@ -4,6 +4,7 @@ import { lv } from "@/messages/lv";
 import { btnCls, btnPrimaryCls, inputCls } from "@/components/ui";
 import { SLOT_VALUES } from "@/lib/schemas";
 import { setRecipeActive } from "./actions";
+import { RecipePreviewButton } from "./RecipePreview";
 
 export const instant = false;
 
@@ -88,6 +89,7 @@ export default async function RecipesPage({
                   {!r.is_active && <span className="rounded bg-amber-100 px-2 py-0.5 text-amber-900">{lv.recipes.inactive}</span>}
                 </div>
               </div>
+              <RecipePreviewButton recipeId={r.id} />
               <form action={setRecipeActive}>
                 <input type="hidden" name="id" value={r.id} />
                 <input type="hidden" name="active" value={String(!r.is_active)} />
