@@ -23,6 +23,9 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
     persons: Number(formData.get("persons")),
     variety: Number(formData.get("variety")) / 100,
     excluded: formData.getAll("excluded").map(String),
+    required: formData.getAll("required").map(String),
+    includeIngredients: formData.getAll("include_ingredient").map(String),
+    excludeIngredients: formData.getAll("exclude_ingredient").map(String),
   });
   if (!parsed.success) return { error: lv.errors.invalid };
   const input = parsed.data;
@@ -35,10 +38,37 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
   const excluded = new Set(input.excluded);
   const seed = Math.floor(Math.random() * 2 ** 31);
 
+  const requiredSet = new Set(input.required);
+  const excludedIngredients = new Set(input.excludeIngredients);
+  const usesIngredient = (r: (typeof data.recipes)[number], ids: Set<string>): boolean =>
+    r.ingredients.some((ri) => !ri.isOptional && ids.has(ri.ingredientId));
+
+  // Recipes with an excluded product are excluded too (explicitly required recipes win).
+  const excludedIds = new Set(input.excluded);
+  for (const r of data.recipes) {
+    if (!requiredSet.has(r.id) && usesIngredient(r, excludedIngredients)) excludedIds.add(r.id);
+  }
+  for (const id of requiredSet) excludedIds.delete(id);
+
+  const available = data.recipes.filter((r) => !excludedIds.has(r.id));
+  const required = new Set([...requiredSet].filter((id) => available.some((r) => r.id === id)));
+
+  // For each product to include, make sure at least one recipe containing it is required.
+  for (const ingId of new Set(input.includeIngredients)) {
+    if (excludedIngredients.has(ingId)) continue;
+    const covered = available.some((r) => required.has(r.id) && usesIngredient(r, new Set([ingId])));
+    if (covered) continue;
+    const options = available.filter((r) => !required.has(r.id) && usesIngredient(r, new Set([ingId])));
+    if (options.length === 0) continue;
+    required.add(options[Math.floor(Math.random() * options.length)].id);
+  }
+  const excluded = excludedIds;
+
   const result = generatePlan({
     days: input.days,
     persons: input.persons,
-    recipes: data.recipes.filter((r) => !excluded.has(r.id)),
+    recipes: available,
+    required: [...required],
     ingredients,
     locked: [],
     pantry,
@@ -56,7 +86,7 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
       days: input.days,
       persons: input.persons,
       status: "draft",
-      settings: { variety: input.variety, excluded: input.excluded, seed },
+      settings: { variety: input.variety, excluded: [...excluded], seed },
       score: {
         totalWaste: result.report.totalWaste,
         distinctIngredients: result.report.distinctIngredients,

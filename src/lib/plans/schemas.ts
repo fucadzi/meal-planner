@@ -31,6 +31,9 @@ export const createPlanInput = z.object({
   persons: z.number().int().min(1).max(20),
   variety: z.number().min(0).max(1),
   excluded: z.array(z.uuid()),
+  required: z.array(z.uuid()).default([]),
+  includeIngredients: z.array(z.uuid()).default([]),
+  excludeIngredients: z.array(z.uuid()).default([]),
 });
 
 export const entryInput = z

@@ -27,6 +27,8 @@ export interface PlannerInput {
   ingredients: Map<string, PlannerIngredient>;
   /** Entries to keep untouched (locked picks, skipped meals, custom servings). */
   locked: PlanEntry[];
+  /** Recipe ids that should appear at least once (placed unlocked). */
+  required?: string[];
   pantry: PantryStock[];
   /** Deterministic randomness: same seed => same plan. */
   seed?: number;
@@ -92,16 +94,42 @@ function buildContext(input: PlannerInput): SimContext {
   };
 }
 
-function splitPositions(input: PlannerInput): { fixed: PlanEntry[]; free: Position[] } {
+function splitPositions(input: PlannerInput): {
+  fixed: PlanEntry[];
+  free: Position[];
+  pinned: PlanEntry[];
+} {
   const fixed = input.locked.filter((e) => e.dayIndex >= 0 && e.dayIndex < input.days);
   const taken = new Set(fixed.map((e) => entryKey(e.dayIndex, e.slot)));
-  const free: Position[] = [];
+  let free: Position[] = [];
   for (let d = 0; d < input.days; d++) {
     for (const slot of SLOTS) {
       if (!taken.has(entryKey(d, slot))) free.push({ dayIndex: d, slot });
     }
   }
-  return { fixed, free };
+
+  // Required recipes: pin each to a random free position (unlocked, so they stay editable).
+  const pinned: PlanEntry[] = [];
+  const required = (input.required ?? []).filter((id) => !fixed.some((e) => e.recipeId === id));
+  if (required.length > 0) {
+    const rng = createRng((input.seed ?? 1) ^ 0x51ed270b);
+    const counts = buildCounts(fixed, input.days);
+    const byId = new Map(input.recipes.map((r) => [r.id, r]));
+    for (const id of required) {
+      const recipe = byId.get(id);
+      if (!recipe) continue;
+      const options = free.filter(
+        (p) => recipe.slots.includes(p.slot) && placementViolation(counts, input.days, id, p.dayIndex) === null,
+      );
+      if (options.length === 0) continue;
+      const pos = options[Math.floor(rng() * options.length)];
+      const entry = makeEntry(pos, id);
+      pinned.push(entry);
+      bump(counts, id, pos.dayIndex, input.days, 1);
+      free = free.filter((p) => p !== pos);
+    }
+  }
+  return { fixed: [...fixed, ...pinned], free, pinned };
 }
 
 /** Hall-style necessary condition: enough recipe capacity for every group of slots. */
@@ -170,10 +198,11 @@ function finalize(
   ctx: SimContext,
   fixed: PlanEntry[],
   generated: PlanEntry[],
+  pinned: PlanEntry[] = [],
 ): { entries: PlanEntry[]; report: ScoreReport } {
   const all = [...fixed, ...generated];
   const sim = simulate(ctx, all);
-  for (const e of generated) {
+  for (const e of [...generated, ...pinned]) {
     e.altChoices = sim.resolved.get(entryKey(e.dayIndex, e.slot)) ?? {};
   }
   const entries = all.sort((a, b) => a.dayIndex - b.dayIndex || slotOrder(a.slot) - slotOrder(b.slot));
@@ -185,12 +214,12 @@ function finalize(
 /** Random valid plan (no scoring). Used as a baseline in tests. */
 export function generateRandomPlan(input: PlannerInput): GenerateResult {
   const ctx = buildContext(input);
-  const { fixed, free } = splitPositions(input);
+  const { fixed, free, pinned } = splitPositions(input);
   const bySlot = groupBySlot(input.recipes);
   const rng = createRng(input.seed ?? 1);
   for (let attempt = 0; attempt < 5; attempt++) {
     const built = construct(ctx, fixed, free, bySlot, rng, false);
-    if (built.ok) return { ok: true, ...finalize(ctx, fixed, built.generated) };
+    if (built.ok) return { ok: true, ...finalize(ctx, fixed, built.generated, pinned) };
   }
   return { ok: false, error: { kind: "dead_end", dayIndex: 0, slot: "breakfast" } };
 }
@@ -198,7 +227,7 @@ export function generateRandomPlan(input: PlannerInput): GenerateResult {
 export function generatePlan(input: PlannerInput): GenerateResult {
   const ctx = buildContext(input);
   const { days } = ctx;
-  const { fixed, free } = splitPositions(input);
+  const { fixed, free, pinned } = splitPositions(input);
 
   const infeasible = checkFeasible(input, free);
   if (infeasible) return { ok: false, error: infeasible };
@@ -303,5 +332,5 @@ export function generatePlan(input: PlannerInput): GenerateResult {
     });
   }
 
-  return { ok: true, ...finalize(ctx, fixed, generated) };
+  return { ok: true, ...finalize(ctx, fixed, generated, pinned) };
 }
