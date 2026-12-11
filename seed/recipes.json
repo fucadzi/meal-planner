@@ -1,0 +1,151 @@
+[
+  {"title":"Vārītas olas ar avokado maizīti","slots":["breakfast"],"instructions":"Uzvāra olas, sagriež tomātu/papriku. Avokado saspaida, uzsmērē uz maizītes. Ēd olas, avokado maizīti, dārzeņus.","ingredients":[
+    {"i":"ola","q":3,"u":"pcs"},{"i":"avokado","q":40,"u":"g"},{"i":"maize","q":2,"u":"šķēle"},
+    {"i":"tomats","q":1,"u":"pcs","alt":"veg","est":true},{"i":"paprika","q":1,"u":"pcs","alt":"veg","est":true}]},
+  {"title":"Biezpiens ar jogurtu un dārzeņiem + maizīte ar sieru","slots":["breakfast"],"instructions":"Uz maizes liek sieru. Biezpienu sajauc ar jogurtu. Ēd ar sagrieztu papriku.","ingredients":[
+    {"i":"biezpiens","q":120,"u":"g"},{"i":"jogurts","q":80,"u":"g"},{"i":"rudzu_maize","q":1,"u":"šķēle"},{"i":"siers_10","q":30,"u":"g"},{"i":"paprika","q":1,"u":"pcs","est":true}]},
+  {"title":"Jogurts ar ogām un riekstiem","slots":["breakfast"],"instructions":"Jogurtam pievieno ogas, riekstus un sēklas. Pēc tam apēd avokado maizīti.","ingredients":[
+    {"i":"jogurts","q":250,"u":"g"},{"i":"ogas","q":150,"u":"g"},{"i":"valrieksti","q":10,"u":"g"},
+    {"i":"cia_sekla","q":1,"u":"ēdamk.","alt":"seeds"},{"i":"linsekla","q":1,"u":"ēdamk.","alt":"seeds"},
+    {"i":"maize","q":1,"u":"šķēle"},{"i":"avokado","q":40,"u":"g"}]},
+  {"title":"Banānu smūtijs","slots":["breakfast"],"instructions":"Sablenderē visas sastāvdaļas.","ingredients":[
+    {"i":"biezpiens","q":150,"u":"g"},{"i":"piens","q":180,"max":200,"u":"ml"},{"i":"bananas","q":1.5,"max":2,"u":"pcs"}]},
+  {"title":"Biezpiens + maizīte ar krēmsieru","slots":["breakfast"],"instructions":"Biezpienu sajauc ar jogurtu, zaļumiem un dārzeņiem. Uz maizītes uzsmērē humusu vai krēmsieru.","ingredients":[
+    {"i":"biezpiens","q":150,"u":"g"},{"i":"jogurts","q":120,"u":"g"},
+    {"i":"tomats","q":1,"u":"pcs","alt":"veg","est":true},{"i":"paprika","q":1,"u":"pcs","alt":"veg","est":true},{"i":"gurkis","q":1,"u":"pcs","alt":"veg","est":true},
+    {"i":"rudzu_maize","q":2,"u":"šķēle"},
+    {"i":"kremsiers","q":2,"u":"ēdamk.","alt":"spread"},{"i":"humuss","q":2,"u":"ēdamk.","alt":"spread"}]},
+  {"title":"Omlete ar spinātiem un sieru","slots":["breakfast"],"instructions":"Sacep omleti ar spinātiem, pievieno rīvētu sieru. Ēd ar dārzeni un maizi.","ingredients":[
+    {"i":"ola","q":1,"u":"pcs"},{"i":"olu_baltums","q":150,"u":"g"},{"i":"olivella","q":1,"u":"tējk."},{"i":"maize","q":2,"u":"šķēle"},
+    {"i":"siers_10","q":30,"u":"g"},{"i":"spinati","q":30,"u":"g","est":true},
+    {"i":"gurkis","q":1,"u":"pcs","alt":"veg","est":true},{"i":"burkans","q":1,"u":"pcs","alt":"veg","est":true}]},
+  {"title":"Čia pudiņš ar jogurtu, ogām un riekstiem","slots":["breakfast"],"prep_ahead":true,"notes":"Vēlams pagatavot iepriekšējā vakarā un atstāt ledusskapī uz nakti.","instructions":"Sajauc čia sēklas ar jogurtu un kakao, atstāj ledusskapī. Pirms ēšanas pievieno mandeles, banānu un ogas.","ingredients":[
+    {"i":"jogurts","q":150,"u":"g"},{"i":"cia_sekla","q":1,"max":2,"u":"ēdamk."},{"i":"kakao","q":1,"max":2,"u":"tējk.","opt":true},
+    {"i":"mandeles","q":10,"u":"g"},{"i":"bananas","q":1,"u":"pcs"},{"i":"ogas","q":100,"u":"g"}]},
+  {"title":"Pilngraudu tortilja ar vistu vai lasi","slots":["breakfast"],"instructions":"Vistu apcep ar garšvielām (lasi var izmantot svaigu vai apcept). Tortiljā iesmērē humusu, liek salātlapu, gaļu/zivi, dārzeņus un sieru, aizloka.","ingredients":[
+    {"i":"tortilja","q":1,"u":"pcs"},{"i":"humuss","q":20,"u":"g"},{"i":"salatlapas","q":30,"u":"g","est":true},
+    {"i":"lasis","q":50,"max":60,"u":"g","alt":"protein"},{"i":"vistas_fileja","q":50,"max":60,"u":"g","alt":"protein"},
+    {"i":"paprika","q":1,"u":"pcs","est":true},{"i":"tomats","q":1,"u":"pcs","est":true},
+    {"i":"mocarella","q":20,"u":"g","alt":"cheese"},{"i":"salatu_siers","q":20,"u":"g","alt":"cheese"}]},
+  {"title":"Omlete ar lasi vai vistu","slots":["breakfast"],"instructions":"Pannā apcep sīpolu, pievieno olas un lasi/vistu. Pārber ar ķirbju sēklām. Maizi apgrauzdē, uzsmērē humusu, klāt gurķis.","ingredients":[
+    {"i":"ola","q":1,"u":"pcs"},{"i":"olu_baltums","q":100,"u":"g"},
+    {"i":"lasis","q":30,"u":"g","alt":"protein"},{"i":"vistas_fileja","q":30,"u":"g","alt":"protein"},
+    {"i":"sipols","q":1,"u":"pcs","est":true},{"i":"olivella","q":1,"u":"tējk."},{"i":"kirbju_sekla","q":1,"u":"tējk."},
+    {"i":"rudzu_maize","q":1,"u":"šķēle"},{"i":"humuss","q":1,"u":"ēdamk."},{"i":"gurkis","q":1,"u":"pcs","est":true}]},
+  {"title":"Maizīte ar krēmsieru, olu, tomātu + jogurts ar augli","slots":["breakfast"],"instructions":"Maizīti var apgrauzdēt, uzliek krēmsieru un tomātu. Klāt 2 vārītas olas. Pēc tam jogurts ar augli/ogām.","ingredients":[
+    {"i":"maize","q":2,"u":"šķēle"},{"i":"kremsiers","q":1,"u":"ēdamk."},{"i":"ola","q":2,"u":"pcs"},{"i":"tomats","q":1,"u":"pcs","est":true},
+    {"i":"jogurts","q":100,"u":"g"},{"i":"abols","q":1,"u":"pcs","alt":"fruit","est":true},{"i":"ogas","q":250,"u":"g","alt":"fruit"}]},
+  {"title":"Rudzu maize ar avokado un lasi","slots":["breakfast"],"instructions":"Uz maizītēm uzliek lasi. Ēd kopā ar papriku/tomātu, avokado, vārītām olām.","ingredients":[
+    {"i":"rudzu_maize","q":2,"u":"šķēle"},{"i":"avokado","q":30,"u":"g"},{"i":"ola","q":2,"u":"pcs"},{"i":"lasis","q":40,"u":"g"},
+    {"i":"paprika","q":1,"u":"pcs","alt":"veg","est":true},{"i":"tomats","q":1,"u":"pcs","alt":"veg","est":true}]},
+  {"title":"Pilngraudu tortilja ar tunci","slots":["breakfast"],"instructions":"Tortiljai uzsmērē humusu, iekšā liek tunci, olu un dārzeņus, aizloka. Var apcept uz pannas.","ingredients":[
+    {"i":"tortilja","q":1,"u":"pcs"},{"i":"humuss","q":20,"u":"g"},{"i":"tuncis","q":50,"u":"g"},{"i":"ola","q":1,"u":"pcs"},
+    {"i":"tomats","q":1,"u":"pcs","est":true},{"i":"paprika","q":1,"u":"pcs","est":true}]},
+  {"title":"Biezpiena plācenīši","slots":["breakfast"],"instructions":"Sajauc visas sastāvdaļas. Cep uz pannas ar eļļu vai cepeškrāsnī.","ingredients":[
+    {"i":"biezpiens","q":120,"u":"g"},{"i":"ola","q":1,"max":2,"u":"pcs"},{"i":"milti","q":1,"max":2,"u":"ēdamk."},{"i":"bananas","q":1,"u":"pcs"},
+    {"i":"ogas","q":200,"u":"g"},{"i":"olivella","q":1,"u":"tējk.","opt":true}]},
+
+  {"title":"Makaronu salāti ar lasi","slots":["lunch","dinner"],"instructions":"Makaronus uzvāra. Lasi sagriež un iztvaicē vai sacep. Sagriež dārzeņus, sajauc ar makaroniem, lasi, kukurūzu un pesto.","ingredients":[
+    {"i":"makaroni","q":60,"u":"g"},{"i":"sarkanais_sipols","q":1,"u":"pcs","est":true},{"i":"lasis","q":100,"u":"g"},{"i":"paprika","q":1,"u":"pcs","est":true},
+    {"i":"avokado","q":40,"u":"g"},{"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"kirsu_tomati","q":50,"u":"g","est":true},
+    {"i":"kukuruza","q":2,"max":3,"u":"ēdamk."},{"i":"pesto","q":2,"max":3,"u":"tējk."}]},
+  {"title":"Bulgurs ar kotleti un salātiem","slots":["lunch","dinner"],"instructions":"Maltajai gaļai pievieno sīpolu, olu un sieru, sacep kotletes. Uzvāra bulguru. Sagriež salātus.","ingredients":[
+    {"i":"titara_malta","q":100,"u":"g"},{"i":"ola","q":1,"u":"pcs"},{"i":"sipols","q":1,"u":"pcs","est":true},{"i":"siers_10","q":20,"u":"g"},
+    {"i":"milti","q":1,"max":2,"u":"ēdamk.","opt":true},{"i":"olivella","q":2,"u":"tējk."},{"i":"bulgurs","q":60,"u":"g"},
+    {"i":"salatlapas","q":30,"u":"g","est":true},{"i":"spinati","q":30,"u":"g","est":true},{"i":"tomats","q":1,"u":"pcs","est":true},
+    {"i":"kukuruza","q":1,"u":"ēdamk."},{"i":"gurkis","q":1,"u":"pcs","est":true}]},
+  {"title":"Liellopa steiks ar kartupeļu biezeni un salātiem","slots":["lunch","dinner"],"instructions":"Pagatavo steiku, uzvāra kartupeļus un sagriež salātus.","ingredients":[
+    {"i":"liellopa_steiks","q":120,"u":"g"},{"i":"olivella","q":1,"u":"tējk."},{"i":"kartupelis","q":3,"max":4,"u":"pcs"},
+    {"i":"salatlapas","q":30,"u":"g","est":true},{"i":"spinati","q":30,"u":"g","est":true},{"i":"tomats","q":1,"u":"pcs","est":true},
+    {"i":"kukuruza","q":2,"u":"ēdamk."},{"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"paprika","q":1,"u":"pcs","est":true},{"i":"avokado","q":100,"u":"g"}]},
+  {"title":"Ķirbju biezzupa","slots":["lunch","dinner"],"batch_cookable":true,"instructions":"Dārzeņus sagriež un sacep cepeškrāsnī, sablenderē ar jogurtu. Pārkaisa ar sēklām un sieru. Ēd ar grauzdētu maizi.","ingredients":[
+    {"i":"burkans","q":1,"u":"pcs","est":true},{"i":"kirbis","q":200,"u":"g","est":true},{"i":"paprika","q":1,"u":"pcs"},{"i":"sipols","q":1,"u":"pcs","est":true},
+    {"i":"kiploks","q":5,"u":"g","est":true},{"i":"jogurts","q":150,"u":"g"},{"i":"kirbju_sekla","q":1,"u":"ēdamk."},
+    {"i":"salatu_siers","q":20,"max":30,"u":"g"},{"i":"maize","q":2,"u":"šķēle"},{"i":"olivella","q":1,"u":"tējk.","est":true}]},
+  {"title":"Pildīta vistas vai tītara fileja ar salātiem un rīsiem","slots":["lunch","dinner"],"instructions":"Filejā iegriež kabatu un iepilda ar mocarellu, sacep. Uzvāra rīsus, sagriež salātus.","ingredients":[
+    {"i":"riisi","q":60,"u":"g"},{"i":"vistas_fileja","q":120,"u":"g","alt":"meat"},{"i":"titara_fileja","q":120,"u":"g","alt":"meat"},
+    {"i":"mocarella","q":30,"u":"g"},{"i":"salatlapas","q":30,"u":"g","est":true},{"i":"gurkis","q":1,"u":"pcs","est":true},
+    {"i":"tomats","q":1,"u":"pcs","est":true},{"i":"spinati","q":30,"u":"g","est":true},{"i":"kirbju_sekla","q":10,"u":"g"},
+    {"i":"jogurts","q":1,"max":2,"u":"ēdamk."},{"i":"maize","q":1,"u":"šķēle"}]},
+  {"title":"Kvinojas un dārzeņu salāti ar lasi","slots":["lunch","dinner"],"instructions":"Kvinoju uzvāra. Lasi sagriež un iztvaicē vai sacep. Visu sagriež un sajauc.","ingredients":[
+    {"i":"kvinoja","q":50,"max":60,"u":"g"},{"i":"paprika","q":1,"u":"pcs","est":true},{"i":"kukuruza","q":1,"u":"ēdamk."},
+    {"i":"kirsu_tomati","q":50,"u":"g","est":true},{"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"sarkanais_sipols","q":1,"u":"pcs","est":true},
+    {"i":"lasis","q":100,"u":"g"},{"i":"olivella","q":0.5,"u":"tējk."},{"i":"citrons","q":0.25,"u":"pcs","est":true}]},
+  {"title":"Laša fileja ar ziedkāpostu biezeni un kartupeļiem","slots":["lunch","dinner"],"instructions":"Sacep laša fileju. Uzvāra kartupeļus. Ziedkāpostu novāra un sablenderē ar gī sviestu vai olīveļļu.","ingredients":[
+    {"i":"lasis","q":120,"u":"g"},{"i":"ziedkapostu","q":200,"u":"g","est":true},
+    {"i":"olivella","q":0.5,"u":"tējk.","alt":"fat"},{"i":"gi_sviests","q":0.5,"u":"tējk.","alt":"fat"},{"i":"kartupelis","q":3,"max":4,"u":"pcs"}]},
+  {"title":"Lēcu zupa ar cieto sieru","slots":["lunch","dinner"],"batch_cookable":true,"instructions":"Apcep burkānus un sīpolu, pievieno lēcas un ūdeni, vāra, sablenderē. Uzber rīvētu sieru. Ēd ar maizi.","ingredients":[
+    {"i":"sipols","q":1,"u":"pcs","est":true},{"i":"burkans","q":1,"u":"pcs","est":true},{"i":"lecas","q":150,"u":"g"},
+    {"i":"cietais_siers","q":20,"max":30,"u":"g"},{"i":"maize","q":1,"max":2,"u":"šķēle"},{"i":"olivella","q":1,"u":"tējk.","est":true}]},
+  {"title":"Pildīta paprika","slots":["lunch","dinner"],"notes":"Paprika: 1 pildīšanai + 1 salātiem (aprēķināta kopā).","instructions":"Apcep malto gaļu ar sīpolu un burkānu, pievieno tomātus. Pilda paprikā, virsū mocarella, cep. Klāt salāti.","ingredients":[
+    {"i":"paprika","q":2,"u":"pcs"},{"i":"riisi","q":40,"u":"g"},
+    {"i":"vistas_malta","q":100,"u":"g","alt":"meat"},{"i":"titara_malta","q":100,"u":"g","alt":"meat"},
+    {"i":"burkans","q":1,"u":"pcs","est":true},{"i":"sipols","q":1,"u":"pcs","est":true},{"i":"konserveti_tomati","q":100,"u":"g","est":true},
+    {"i":"mocarella","q":60,"u":"g"},{"i":"salatlapas","q":30,"u":"g","est":true},{"i":"tomats","q":1,"u":"pcs","est":true},
+    {"i":"spinati","q":30,"u":"g","alt":"greens","est":true},{"i":"rukola","q":30,"u":"g","alt":"greens","est":true},
+    {"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"pesto","q":0.5,"max":1,"u":"tējk."}]},
+  {"title":"Maltās gaļas kotlete ar kartupeļiem un salātiem","slots":["lunch","dinner"],"instructions":"Maltajai gaļai pievieno sīpolu, burkānu, olu un sieru, sacep. Novāra kartupeļus, pagatavo salātus.","ingredients":[
+    {"i":"titara_malta","q":100,"u":"g"},{"i":"burkans","q":1,"u":"pcs","opt":true},{"i":"ola","q":1,"u":"pcs"},{"i":"siers_10","q":20,"u":"g"},
+    {"i":"sipols","q":1,"u":"pcs","est":true},{"i":"milti","q":1,"max":2,"u":"ēdamk.","opt":true},{"i":"olivella","q":0.5,"u":"tējk."},
+    {"i":"kartupelis","q":3,"max":4,"u":"pcs"},
+    {"i":"burkans","q":1,"u":"pcs","alt":"salad","est":true},{"i":"bietes","q":100,"u":"g","alt":"salad","est":true}]},
+  {"title":"Lēcu-pupiņu-turku zirņu sautējums","slots":["lunch","dinner"],"batch_cookable":true,"notes":"Pākšaugu kopā ap 150 g (var līdz 200 g).","instructions":"Sasmalcina sīpolu, sagriež papriku, sarīvē burkānu, apcep. Pievieno pākšaugus, sutina. Ēd ar maizi.","ingredients":[
+    {"i":"pupinas","q":100,"u":"g"},{"i":"turku_zirni","q":50,"u":"g"},{"i":"sipols","q":1,"u":"pcs","est":true},{"i":"burkans","q":1,"u":"pcs","est":true},
+    {"i":"paprika","q":1,"u":"pcs","est":true},{"i":"maize","q":2,"u":"šķēle"},{"i":"siers_10","q":20,"max":30,"u":"g","opt":true}]},
+  {"title":"Biešu zupa","slots":["lunch","dinner"],"batch_cookable":true,"notes":"Pusdienu versija (maizes 2 šķēles); vakariņās – 1–2 šķēles, porcija 1–1,5 bļodiņas.","instructions":"Sagriež dārzeņus, apcep. Pievieno bietes, gaļu, ūdeni, vāra līdz gatava. Ēd ar maizi.","ingredients":[
+    {"i":"bietes","q":150,"max":200,"u":"g"},{"i":"titara_fileja","q":120,"u":"g"},{"i":"burkans","q":1,"u":"pcs","est":true},
+    {"i":"kartupelis","q":1,"max":2,"u":"pcs"},{"i":"maize","q":2,"u":"šķēle"}]},
+  {"title":"Cukini lazanja","slots":["lunch","dinner"],"batch_cookable":true,"instructions":"Cukini sagriež kā lazanjas plāksnes. Apcep malto gaļu ar sīpolu un burkānu, pievieno tomātus un pastu. Slāņo, pārlej ar pienu, uzkaisa sieru, cep.","ingredients":[
+    {"i":"vistas_malta","q":120,"u":"g","alt":"meat"},{"i":"titara_malta","q":120,"u":"g","alt":"meat"},{"i":"olivella","q":1,"u":"tējk."},
+    {"i":"burkans","q":1,"u":"pcs","est":true},{"i":"sipols","q":1,"u":"pcs","est":true},{"i":"konserveti_tomati","q":200,"u":"g","est":true},
+    {"i":"tomatu_pasta","q":3,"u":"ēdamk."},{"i":"siers_10","q":30,"u":"g"},{"i":"cukini","q":1,"u":"pcs","est":true},{"i":"piens","q":50,"u":"ml","est":true}]},
+  {"title":"Saldais kartupelis ar pākšu pupiņām un liellopu","slots":["lunch","dinner"],"instructions":"Sacep steiku. Saldo kartupeli, pupiņas un burkānu sacep airfryer vai cepeškrāsnī.","ingredients":[
+    {"i":"saldais_kartupelis","q":300,"u":"g"},{"i":"liellopa_steiks","q":120,"u":"g"},{"i":"pakshu_pupinas","q":150,"u":"g"},
+    {"i":"burkans","q":1,"u":"pcs","est":true},{"i":"olivella","q":0.5,"u":"tējk."}]},
+  {"title":"Edamame pupiņas ar biezpienu un kartupeļiem","slots":["lunch","dinner"],"instructions":"Uzvāra kartupeļus, biezpienu sajauc ar jogurtu. Ēd kopā ar pupiņām.","ingredients":[
+    {"i":"edamame","q":120,"u":"g"},{"i":"kartupelis","q":2,"max":4,"u":"pcs"},{"i":"biezpiens","q":100,"u":"g"},{"i":"jogurts","q":80,"u":"g"}]},
+  {"title":"Tomātu biezzupa","slots":["lunch","dinner"],"batch_cookable":true,"instructions":"Cepeškrāsnī sacep dārzeņus, sablenderē ar garšvielām. Pievieno mocarellas gabaliņus. Ēd ar maizi.","ingredients":[
+    {"i":"konserveti_tomati","q":400,"u":"g"},{"i":"saldais_kartupelis","q":250,"u":"g"},{"i":"tomats","q":1,"u":"pcs"},{"i":"paprika","q":1,"u":"pcs"},
+    {"i":"mocarella","q":60,"u":"g"},{"i":"maize","q":2,"u":"šķēle"},{"i":"olivella","q":0.5,"max":1,"u":"tējk."},{"i":"piens","q":50,"u":"ml","opt":true}]},
+  {"title":"Lasis ar makaroniem un salātiem","slots":["lunch","dinner"],"instructions":"Lasi iztvaicē vai sacep. Makaronus uzvāra. Sagriež salātus.","ingredients":[
+    {"i":"lasis","q":120,"u":"g"},{"i":"makaroni","q":60,"max":70,"u":"g"},{"i":"salatlapas","q":30,"u":"g","est":true},{"i":"tomats","q":1,"u":"pcs","est":true},
+    {"i":"paprika","q":1,"u":"pcs","est":true},{"i":"spinati","q":30,"u":"g","alt":"greens","est":true},{"i":"rukola","q":30,"u":"g","alt":"greens","est":true},
+    {"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"avokado","q":30,"u":"g"}]},
+  {"title":"Tortiljas pica","slots":["lunch","dinner"],"notes":"Porcija: 2 tortiljas picas.","instructions":"Gaļu apcep. Tortiljai uzsmērē tomātu mērci, virsū liek visu, cep cepeškrāsnī.","ingredients":[
+    {"i":"tortilja","q":2,"u":"pcs"},{"i":"tomatu_pasta","q":2,"max":4,"u":"ēdamk."},
+    {"i":"vistas_fileja","q":120,"u":"g","alt":"meat"},{"i":"titara_fileja","q":120,"u":"g","alt":"meat"},
+    {"i":"siers_10","q":30,"max":40,"u":"g"},{"i":"tomats","q":1,"u":"pcs","est":true}]},
+  {"title":"Vistas-avokado salāti","slots":["lunch","dinner"],"instructions":"Apcep vistas gabaliņus, pievieno avokado, gurķi, papriku, kukurūzu, citrona sulu. Ēd ar maizi.","ingredients":[
+    {"i":"vistas_fileja","q":120,"u":"g"},{"i":"olivella","q":0.5,"u":"tējk."},{"i":"avokado","q":30,"u":"g"},{"i":"kukuruza","q":1,"max":2,"u":"ēdamk."},
+    {"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"paprika","q":1,"u":"pcs","est":true},{"i":"citrons","q":0.25,"u":"pcs","est":true},{"i":"rudzu_maize","q":2,"u":"šķēle"}]},
+  {"title":"Veselīgā pica","slots":["lunch","dinner"],"instructions":"Mīkla: biezpiens, milti, olas; izcep. Virsū mērce, gaļa, dārzeņi, siers; cep vēlreiz.","ingredients":[
+    {"i":"biezpiens","q":100,"max":120,"u":"g"},{"i":"milti","q":1,"max":2,"u":"ēdamk."},{"i":"ola","q":1,"max":2,"u":"pcs"},{"i":"tomatu_pasta","q":1,"u":"ēdamk."},
+    {"i":"vistas_fileja","q":60,"max":70,"u":"g","alt":"meat"},{"i":"titara_fileja","q":60,"max":70,"u":"g","alt":"meat"},
+    {"i":"siers_10","q":30,"max":40,"u":"g"},{"i":"tomats","q":1,"u":"pcs","opt":true,"est":true},{"i":"paprika","q":1,"u":"pcs","opt":true,"est":true}]},
+  {"title":"Gaļa ar dārzeņu maisījumu havajiešu gaumē","slots":["lunch","dinner"],"instructions":"Apcep fileju. Uzsilda dārzeņu maisījumu. Ēd ar dārzeņiem – ½ šķīvja.","ingredients":[
+    {"i":"vistas_fileja","q":120,"u":"g","alt":"meat"},{"i":"titara_fileja","q":120,"u":"g","alt":"meat"},
+    {"i":"darzenu_havajiesu","q":150,"max":200,"u":"g"},{"i":"gurkis","q":1,"u":"pcs","est":true},{"i":"paprika","q":0.5,"u":"pcs","est":true},{"i":"kirsu_tomati","q":50,"u":"g","est":true}]},
+  {"title":"Tunča-olu salāti","slots":["lunch","dinner"],"instructions":"Novāra olas. Sajauc tunci, olu, sīpolu, salātlapas, kukurūzu, eļļu, citrona sulu. Ēd ar maizi.","ingredients":[
+    {"i":"tuncis","q":120,"u":"g"},{"i":"ola","q":2,"u":"pcs"},{"i":"salatlapas","q":40,"u":"g","est":true},{"i":"sarkanais_sipols","q":1,"u":"pcs","est":true},
+    {"i":"kukuruza","q":1,"u":"ēdamk."},{"i":"olivella","q":0.5,"u":"tējk."},{"i":"citrons","q":0.25,"u":"pcs","est":true},{"i":"maize","q":1,"u":"šķēle"}]},
+
+  {"title":"Apelsīns ar valriekstiem","slots":["snack"],"ingredients":[{"i":"apelsins","q":1,"u":"pcs"},{"i":"valrieksti","q":20,"u":"g"}]},
+  {"title":"Banāni ar Indijas riekstiem","slots":["snack"],"ingredients":[{"i":"bananas","q":2,"u":"pcs"},{"i":"indijas_rieksti","q":20,"u":"g"}]},
+  {"title":"Mellenes ar mandelēm","slots":["snack"],"ingredients":[{"i":"ogas","q":250,"u":"g"},{"i":"mandeles","q":20,"u":"g"}]},
+  {"title":"Kivi, banāns un Indijas rieksti","slots":["snack"],"ingredients":[{"i":"kivi","q":2,"u":"pcs"},{"i":"bananas","q":1,"u":"pcs"},{"i":"indijas_rieksti","q":20,"u":"g"}]},
+  {"title":"Bumbieris vai ābols ar valriekstiem","slots":["snack"],"ingredients":[
+    {"i":"bumbieris","q":1,"max":2,"u":"pcs","alt":"fruit"},{"i":"abols","q":1,"max":2,"u":"pcs","alt":"fruit"},{"i":"valrieksti","q":20,"u":"g"}]},
+  {"title":"Jogurts ar valriekstiem, čia sēklām un ogām","slots":["snack"],"ingredients":[
+    {"i":"jogurts","q":150,"u":"g"},{"i":"valrieksti","q":15,"u":"g"},{"i":"cia_sekla","q":1,"u":"tējk."},{"i":"ogas","q":100,"u":"g"}]},
+  {"title":"Kivi, Brazīlijas rieksti un banāns","slots":["snack"],"ingredients":[
+    {"i":"kivi","q":2,"u":"pcs"},{"i":"brazilijas_rieksti","q":2,"max":3,"u":"pcs"},{"i":"bananas","q":1,"u":"pcs"}]},
+  {"title":"Indijas rieksti, banāns un ogas","slots":["snack"],"ingredients":[
+    {"i":"indijas_rieksti","q":20,"u":"g"},{"i":"bananas","q":1,"u":"pcs"},{"i":"ogas","q":200,"u":"g"}]},
+  {"title":"Vārīta ola un maizes ar tomātu un pesto","slots":["snack"],"ingredients":[
+    {"i":"ola","q":1,"u":"pcs"},{"i":"maize","q":2,"u":"šķēle"},{"i":"tomats","q":1,"u":"pcs","est":true},{"i":"pesto","q":2,"u":"tējk."}]},
+  {"title":"Cietais siers, paprika, valrieksti un ābols","slots":["snack"],"ingredients":[
+    {"i":"cietais_siers","q":30,"u":"g"},{"i":"paprika","q":1,"u":"pcs","est":true},{"i":"valrieksti","q":20,"u":"g"},{"i":"abols","q":1,"u":"pcs"}]},
+  {"title":"Greipfrūts ar Indijas riekstiem","slots":["snack"],"ingredients":[{"i":"greipfruts","q":1,"u":"pcs"},{"i":"indijas_rieksti","q":20,"u":"g"}]},
+  {"title":"Ogas ar sieru","slots":["snack"],"ingredients":[
+    {"i":"ogas","q":200,"u":"g"},{"i":"siers_10","q":30,"u":"g","alt":"cheese"},{"i":"cietais_siers","q":30,"u":"g","alt":"cheese"}]}
+]
