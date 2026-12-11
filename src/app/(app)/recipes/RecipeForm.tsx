@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { lv } from "@/messages/lv";
+import { Autocomplete } from "@/components/Autocomplete";
 import { btnCls, btnPrimaryCls, errorCls, inputCls } from "@/components/ui";
 import {
   BASE_UNITS,
@@ -16,8 +17,6 @@ import {
 } from "@/lib/schemas";
 import { saveIngredient } from "../ingredients/actions";
 import { saveRecipe } from "./actions";
-
-const NEW = "__new__";
 
 const emptyRow: RecipeInput["ingredients"][number] = {
   ingredient_id: "",
@@ -203,33 +202,22 @@ export function RecipeForm({
         {fields.map((field, i) => {
           const selected = byId.get(rows?.[i]?.ingredient_id ?? "");
           const unitChoices = selected ? [selected.base_unit, ...selected.units] : [];
-          const idReg = register(`ingredients.${i}.ingredient_id`);
           const err = rowErrors[i];
           return (
             <div key={field.id} className="grid grid-cols-2 gap-2 rounded border p-3 sm:grid-cols-6">
-              <select
-                className={`${inputCls} col-span-2`}
-                {...idReg}
-                onChange={(e) => {
-                  void idReg.onChange(e);
-                  const value = e.target.value;
-                  if (value === NEW) {
-                    setValue(`ingredients.${i}.ingredient_id`, "");
-                    setCreatingFor(i);
-                    return;
-                  }
+              <Autocomplete
+                className="col-span-2"
+                options={options}
+                value={rows?.[i]?.ingredient_id ?? ""}
+                placeholder={lv.recipes.ingredientRow.choose}
+                actionLabel={lv.recipes.ingredientRow.newIngredient}
+                onAction={() => setCreatingFor(i)}
+                onChange={(value) => {
+                  setValue(`ingredients.${i}.ingredient_id`, value, { shouldValidate: !!value });
                   const opt = byId.get(value);
                   if (opt) setValue(`ingredients.${i}.unit`, opt.base_unit);
                 }}
-              >
-                <option value="">{lv.recipes.ingredientRow.choose}</option>
-                {options.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.name}
-                  </option>
-                ))}
-                <option value={NEW}>{lv.recipes.ingredientRow.newIngredient}</option>
-              </select>
+              />
               <input
                 className={inputCls}
                 inputMode="decimal"
