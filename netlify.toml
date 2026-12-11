@@ -1,0 +1,4 @@
+[build.environment]
+# NEXT_PUBLIC_* values are intentionally inlined into the client bundle.
+# SUPABASE_SERVICE_ROLE_KEY remains scanned.
+SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
