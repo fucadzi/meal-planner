@@ -11,13 +11,15 @@ export interface PlannerData {
   /** Titles of ALL the user's recipes (also disabled ones referenced by old plans). */
   titles: Record<string, string>;
   ingredientNames: Record<string, string>;
+  /** Category, base unit and package label per ingredient, for the shopping list. */
+  meta: Record<string, { category: string; baseUnit: string; packageLabel: string | null }>;
 }
 
 export async function loadPlannerData(supabase: Db, userId: string): Promise<PlannerData> {
   const [ingRes, recRes] = await Promise.all([
     supabase
       .from("ingredients")
-      .select("id, name, base_unit, package_size, shelf_life_days_opened, is_pantry_staple, ingredient_units(unit, to_base)")
+      .select("id, name, base_unit, category, package_label, package_size, shelf_life_days_opened, is_pantry_staple, ingredient_units(unit, to_base)")
       .eq("user_id", userId),
     supabase
       .from("recipes")
@@ -30,12 +32,14 @@ export async function loadPlannerData(supabase: Db, userId: string): Promise<Pla
   const conversions = new Map<string, { base: string; units: Map<string, number> }>();
   const ingredients: PlannerIngredient[] = [];
   const ingredientNames: Record<string, string> = {};
+  const meta: PlannerData["meta"] = {};
   for (const i of ingRes.data) {
     conversions.set(i.id, {
       base: i.base_unit,
       units: new Map(i.ingredient_units.map((u) => [u.unit, u.to_base])),
     });
     ingredientNames[i.id] = i.name;
+    meta[i.id] = { category: i.category, baseUnit: i.base_unit, packageLabel: i.package_label };
     ingredients.push({
       id: i.id,
       name: i.name,
@@ -71,5 +75,5 @@ export async function loadPlannerData(supabase: Db, userId: string): Promise<Pla
       }),
     });
   }
-  return { recipes, ingredients, titles, ingredientNames };
+  return { recipes, ingredients, titles, ingredientNames, meta };
 }

@@ -29,6 +29,7 @@ import {
   type PlanSnapshot,
 } from "@/lib/plans/edit";
 import { describePlannerError } from "@/lib/plans/errors";
+import { aggregate, diff, formatDiff } from "@/lib/shopping";
 import { entryToApi } from "./api";
 import type { PlannerData } from "@/lib/plans/load";
 import { lv } from "@/messages/lv";
@@ -67,6 +68,8 @@ export function PlanEditor({
   const [sheet, setSheet] = useState<{ dayIndex: number; slot: Slot } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [, startTransition] = useTransition();
   const savedRef = useRef<PlanSnapshot>(snap);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
@@ -143,8 +146,32 @@ export function PlanEditor({
     });
   }
 
+  function shoppingItems(s: PlanSnapshot) {
+    return aggregate({
+      days: s.days,
+      persons: s.persons,
+      entries: s.entries,
+      recipes: allRecipes,
+      ingredients,
+      meta: new Map(Object.entries(data.meta)),
+      weights,
+    });
+  }
+
+  function announceDiff(before: PlanSnapshot, after: PlanSnapshot) {
+    const changes = diff(shoppingItems(before), shoppingItems(after));
+    if (changes.length === 0) {
+      setToast(null);
+      return;
+    }
+    setToast(lv.shopping.diffToast(formatDiff(changes)));
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 6000);
+  }
+
   function commit(next: PlanSnapshot) {
     setError(null);
+    announceDiff(snap, next);
     setHistory((h) => [...h.slice(-(HISTORY_LIMIT - 1)), snap]);
     setSnap(next);
     startTransition(() => persist(next));
@@ -276,6 +303,9 @@ export function PlanEditor({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{lv.plans.defaultName(snap.startDate)}</h1>
+        <Link href={`/plans/${plan.id}/shopping`} className={btnPrimaryCls}>
+          {lv.shopping.link}
+        </Link>
         <Link href="/plans" className={btnCls}>
           {lv.plans.title}
         </Link>
@@ -318,6 +348,15 @@ export function PlanEditor({
       </div>
 
       {error && <p className={errorCls}>{error}</p>}
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-4 left-1/2 z-10 max-w-[90vw] -translate-x-1/2 rounded bg-zinc-900 px-4 py-2 text-sm text-white shadow-lg"
+        >
+          {toast}
+        </div>
+      )}
 
       <div className="flex flex-col gap-4">
         {Array.from({ length: snap.days }, (_, d) => (
