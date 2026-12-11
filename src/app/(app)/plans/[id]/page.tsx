@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { loadPantry } from "@/lib/pantry/load";
 import { loadPlannerData } from "@/lib/plans/load";
 import { rowToEntry } from "@/lib/plans/mapping";
 import { parseSettings } from "@/lib/plans/schemas";
@@ -18,6 +19,7 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
   if (error || !plan) notFound();
 
   const data = await loadPlannerData(supabase, user.id);
+  const pantry = await loadPantry(supabase, user.id);
   const settings = parseSettings(plan.settings);
 
   return (
@@ -32,6 +34,7 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
       }}
       initialEntries={plan.meal_plan_entries.map(rowToEntry)}
       data={data}
+      pantry={pantry}
     />
   );
 }

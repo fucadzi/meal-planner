@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { loadPantry } from "@/lib/pantry/load";
+import { toPantryStock } from "@/lib/pantry/stock";
 import { loadPlannerData } from "@/lib/plans/load";
 import { rowToEntry } from "@/lib/plans/mapping";
 import { parseSettings } from "@/lib/plans/schemas";
@@ -26,6 +28,11 @@ export default async function ShoppingPage({ params }: { params: Promise<{ id: s
   if (extrasRes.error) throw new Error(extrasRes.error.message);
 
   const settings = parseSettings(plan.settings);
+  const pantry = toPantryStock(
+    await loadPantry(supabase, user.id),
+    new Map(data.ingredients.map((i) => [i.id, i])),
+    plan.start_date,
+  );
 
   return (
     <ShoppingList
@@ -37,6 +44,7 @@ export default async function ShoppingPage({ params }: { params: Promise<{ id: s
       }}
       entries={plan.meal_plan_entries.map(rowToEntry)}
       data={data}
+      pantry={pantry}
       initialChecks={checksRes.data.map((c) => ({
         ingredientId: c.ingredient_id,
         checked: c.checked,

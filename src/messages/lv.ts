@@ -7,7 +7,7 @@ export const lv = {
     sent: "Pārbaudi e-pastu — saite pieteikšanai nosūtīta.",
     error: "Neizdevās nosūtīt saiti.",
   },
-  nav: { home: "Sākums", plans: "Plāni", recipes: "Receptes", ingredients: "Produkti", signOut: "Iziet" },
+  nav: { home: "Sākums", plans: "Plāni", recipes: "Receptes", ingredients: "Produkti", pantry: "Mājās ir", signOut: "Iziet" },
   common: {
     save: "Saglabāt",
     saving: "Saglabā…",
@@ -164,6 +164,19 @@ export const lv = {
       day_out_of_range: "Diena ārpus plāna",
     },
   },
+  pantry: {
+    title: "Mājās ir",
+    hint: "Produkti, kas jau ir mājās. Plānotājs tos izmanto vispirms, un iepirkumu sarakstā tie netiek pirkti vēlreiz.",
+    quantity: "Daudzums",
+    opened: "Atvērts",
+    expiresOn: "Derīgs līdz",
+    add: "Pievienot",
+    remove: "Dzēst",
+    empty: "Mājās vēl nekas nav pievienots.",
+    expired: "Derīgums beidzies",
+    expiresSoon: "Drīz beigsies derīgums",
+    autoExpiry: (date: string) => `Aptuveni līdz ${date}`,
+  },
   shopping: {
     title: "Iepirkumu saraksts",
     link: "Iepirkumu saraksts",
@@ -187,6 +200,8 @@ export const lv = {
     print: "Drukāt",
     empty: "Plānā nav ēdienu, kam vajag produktus.",
     diffToast: (text: string) => `Iepirkumu sarakstā: ${text}`,
+    finish: "Pabeigt iepirkšanos",
+    confirmFinish: "Pievienot atzīmētos produktus sadaļai „Mājās ir”?",
   },
   errors: {
     generic: "Kaut kas nogāja greizi. Mēģini vēlreiz.",

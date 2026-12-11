@@ -2,6 +2,10 @@ import Link from "next/link";
 import { lv } from "@/messages/lv";
 import { signOut } from "./actions";
 
+// Every page here reads the user session, which can't be prerendered. Opt out of the
+// instant-navigation validation warnings instead of logging one per route.
+export const instant = false;
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const link = "rounded px-2 py-1 hover:bg-zinc-100";
   return (
@@ -19,6 +23,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </Link>
           <Link href="/ingredients" className={link}>
             {lv.nav.ingredients}
+          </Link>
+          <Link href="/pantry" className={link}>
+            {lv.nav.pantry}
           </Link>
         </nav>
         <form action={signOut} className="ml-auto">

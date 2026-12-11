@@ -30,6 +30,8 @@ import {
 } from "@/lib/plans/edit";
 import { describePlannerError } from "@/lib/plans/errors";
 import { aggregate, diff, formatDiff } from "@/lib/shopping";
+import type { PantryRow } from "@/lib/pantry/stock";
+import { toPantryStock } from "@/lib/pantry/stock";
 import { entryToApi } from "./api";
 import type { PlannerData } from "@/lib/plans/load";
 import { lv } from "@/messages/lv";
@@ -53,10 +55,12 @@ export function PlanEditor({
   plan,
   initialEntries,
   data,
+  pantry: pantryRows,
 }: {
   plan: PlanInfo;
   initialEntries: PlanEntry[];
   data: PlannerData;
+  pantry: PantryRow[];
 }) {
   const [snap, setSnap] = useState<PlanSnapshot>({
     days: plan.days,
@@ -69,7 +73,7 @@ export function PlanEditor({
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [toast, setToast] = useState<string | null>(null);
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [, startTransition] = useTransition();
   const savedRef = useRef<PlanSnapshot>(snap);
   const queueRef = useRef<Promise<void>>(Promise.resolve());
@@ -77,14 +81,18 @@ export function PlanEditor({
   const ingredients = useMemo(() => new Map(data.ingredients.map((i) => [i.id, i])), [data.ingredients]);
   const allRecipes = useMemo(() => new Map(data.recipes.map((r) => [r.id, r])), [data.recipes]);
   const weights = useMemo(() => weightsFromVariety(plan.variety), [plan.variety]);
+  const pantry = useMemo(
+    () => toPantryStock(pantryRows, ingredients, snap.startDate),
+    [pantryRows, ingredients, snap.startDate],
+  );
   const env: PlannerEnv = useMemo(
     () => ({
       recipes: data.recipes.filter((r) => !plan.excluded.includes(r.id)),
       ingredients,
-      pantry: [],
+      pantry,
       weights,
     }),
-    [data.recipes, plan.excluded, ingredients, weights],
+    [data.recipes, plan.excluded, ingredients, pantry, weights],
   );
 
   const score = useMemo(
@@ -95,12 +103,12 @@ export function PlanEditor({
           persons: snap.persons,
           recipes: allRecipes,
           ingredients,
-          pantry: [],
+          pantry,
           weights: { ...DEFAULT_WEIGHTS, ...weights },
         },
         snap.entries,
       ),
-    [snap, allRecipes, ingredients, weights],
+    [snap, allRecipes, ingredients, pantry, weights],
   );
 
   const violations = useMemo(
@@ -117,7 +125,7 @@ export function PlanEditor({
         persons: next.persons,
         recipes: allRecipes,
         ingredients,
-        pantry: [],
+        pantry,
         weights: { ...DEFAULT_WEIGHTS, ...weights },
       },
       next.entries,
@@ -154,6 +162,7 @@ export function PlanEditor({
       recipes: allRecipes,
       ingredients,
       meta: new Map(Object.entries(data.meta)),
+      pantry,
       weights,
     });
   }
@@ -165,8 +174,8 @@ export function PlanEditor({
       return;
     }
     setToast(lv.shopping.diffToast(formatDiff(changes)));
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 6000);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 6000);
   }
 
   function commit(next: PlanSnapshot) {

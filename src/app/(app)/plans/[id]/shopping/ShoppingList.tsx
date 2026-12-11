@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import type { PlanEntry } from "@/lib/planner";
+import type { PantryStock, PlanEntry } from "@/lib/planner";
 import type { PlannerData } from "@/lib/plans/load";
 import {
   aggregate,
@@ -17,17 +18,20 @@ import {
 } from "@/lib/shopping";
 import { lv } from "@/messages/lv";
 import { btnCls, btnPrimaryCls, errorCls, inputCls } from "@/components/ui";
-import { addExtra, removeExtra, setCheck, setExtraChecked } from "./actions";
+import { addExtra, finishShopping, removeExtra, setCheck, setExtraChecked } from "./actions";
 
 interface Props {
   plan: { id: string; days: number; persons: number; variety: number };
   entries: PlanEntry[];
   data: PlannerData;
+  pantry: PantryStock[];
   initialChecks: CheckState[];
   initialExtras: ExtraItem[];
 }
 
-export function ShoppingList({ plan, entries, data, initialChecks, initialExtras }: Props) {
+export function ShoppingList({ plan, entries, data, pantry, initialChecks, initialExtras }: Props) {
+  const router = useRouter();
+  const [finishing, setFinishing] = useState(false);
   const [checks, setChecks] = useState<CheckState[]>(initialChecks);
   const [extras, setExtras] = useState<ExtraItem[]>(initialExtras);
   const [error, setError] = useState<string | null>(null);
@@ -45,8 +49,9 @@ export function ShoppingList({ plan, entries, data, initialChecks, initialExtras
         recipes: new Map(data.recipes.map((r) => [r.id, r])),
         ingredients: new Map(data.ingredients.map((i) => [i.id, i])),
         meta: new Map(Object.entries(data.meta)),
+        pantry,
       }),
-    [plan.days, plan.persons, entries, data],
+    [plan.days, plan.persons, entries, data, pantry],
   );
   const { rows, noLongerNeeded } = useMemo(() => reconcile(items, checks), [items, checks]);
 
@@ -55,8 +60,8 @@ export function ShoppingList({ plan, entries, data, initialChecks, initialExtras
     [checks],
   );
   const staples = rows.filter((r) => r.item.isStaple);
-  const atHome = rows.filter((r) => !r.item.isStaple && r.haveAtHome);
-  const toBuy = rows.filter((r) => !r.item.isStaple && !r.haveAtHome);
+  const atHome = rows.filter((r) => !r.item.isStaple && (r.haveAtHome || r.item.toBuy <= 0));
+  const toBuy = rows.filter((r) => !r.item.isStaple && !r.haveAtHome && r.item.toBuy > 0);
 
   const byCategory = new Map<string, ShoppingRow[]>();
   for (const r of toBuy) byCategory.set(r.item.category, [...(byCategory.get(r.item.category) ?? []), r]);
@@ -142,6 +147,20 @@ export function ShoppingList({ plan, entries, data, initialChecks, initialExtras
     });
   }
 
+  async function finish() {
+    if (!window.confirm(lv.shopping.confirmFinish)) return;
+    setFinishing(true);
+    setError(null);
+    const res = await finishShopping({ planId: plan.id });
+    setFinishing(false);
+    if (!res.ok) {
+      setError(lv.errors.generic);
+      return;
+    }
+    setChecks((cs) => cs.filter((c) => c.haveAtHome));
+    router.refresh();
+  }
+
   async function copy() {
     await navigator.clipboard.writeText(toText(items, extras, atHomeIds));
     setCopied(true);
@@ -203,6 +222,14 @@ export function ShoppingList({ plan, entries, data, initialChecks, initialExtras
           </button>
           <button type="button" className={btnCls} onClick={() => window.print()}>
             {lv.shopping.print}
+          </button>
+          <button
+            type="button"
+            className={btnPrimaryCls}
+            disabled={finishing || !checks.some((c) => c.checked && !c.haveAtHome)}
+            onClick={finish}
+          >
+            {lv.shopping.finish}
           </button>
         </div>
       </div>

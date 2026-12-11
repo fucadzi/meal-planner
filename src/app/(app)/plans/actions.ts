@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { loadPantry } from "@/lib/pantry/load";
+import { toPantryStock } from "@/lib/pantry/stock";
 import { generatePlan, weightsFromVariety } from "@/lib/planner";
 import { describePlannerError } from "@/lib/plans/errors";
 import { loadPlannerData } from "@/lib/plans/load";
@@ -27,6 +29,8 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
 
   const { supabase, user } = await requireUser();
   const data = await loadPlannerData(supabase, user.id);
+  const ingredients = new Map(data.ingredients.map((i) => [i.id, i]));
+  const pantry = toPantryStock(await loadPantry(supabase, user.id), ingredients, input.start_date);
   const excluded = new Set(input.excluded);
   const seed = Math.floor(Math.random() * 2 ** 31);
 
@@ -34,9 +38,9 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
     days: input.days,
     persons: input.persons,
     recipes: data.recipes.filter((r) => !excluded.has(r.id)),
-    ingredients: new Map(data.ingredients.map((i) => [i.id, i])),
+    ingredients,
     locked: [],
-    pantry: [],
+    pantry,
     seed,
     weights: weightsFromVariety(input.variety),
   });
