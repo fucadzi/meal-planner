@@ -6,6 +6,8 @@ import { rowToEntry } from "@/lib/plans/mapping";
 import { parseSettings } from "@/lib/plans/schemas";
 import { PlanEditor } from "./PlanEditor";
 
+export const instant = false;
+
 export default async function PlanPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { supabase, user } = await requireUser();

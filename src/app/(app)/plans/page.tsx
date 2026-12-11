@@ -4,6 +4,8 @@ import { lv } from "@/messages/lv";
 import { btnCls, btnPrimaryCls } from "@/components/ui";
 import { deletePlan } from "./actions";
 
+export const instant = false;
+
 export default async function PlansPage() {
   const { supabase, user } = await requireUser();
   const { data: plans, error } = await supabase

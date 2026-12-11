@@ -5,6 +5,8 @@ import type { RecipeInput } from "@/lib/schemas";
 import { RecipeForm } from "../RecipeForm";
 import { loadIngredientOptions } from "../options";
 
+export const instant = false;
+
 export default async function EditRecipePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { supabase, user } = await requireUser();

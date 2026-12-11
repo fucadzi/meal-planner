@@ -15,6 +15,8 @@ const blank: RecipeInput = {
   ingredients: [],
 };
 
+export const instant = false;
+
 export default async function NewRecipePage() {
   const options = await loadIngredientOptions();
   return (

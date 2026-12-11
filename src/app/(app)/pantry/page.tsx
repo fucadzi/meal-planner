@@ -4,6 +4,8 @@ import { effectiveExpiry, expiryStatus } from "@/lib/pantry/stock";
 import { lv } from "@/messages/lv";
 import { PantryManager, type PantryView, type PantryIngredientOption } from "./PantryManager";
 
+export const instant = false;
+
 export default async function PantryPage() {
   const { supabase, user } = await requireUser();
   const [rows, ingRes] = await Promise.all([
