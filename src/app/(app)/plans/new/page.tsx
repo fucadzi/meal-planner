@@ -11,6 +11,8 @@ function nextMonday(): string {
   return d.toISOString().slice(0, 10);
 }
 
+export const instant = false;
+
 export default async function NewPlanPage() {
   const { supabase, user } = await requireUser();
   const { data, error } = await supabase

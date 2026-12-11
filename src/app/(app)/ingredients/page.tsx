@@ -3,6 +3,8 @@ import { lv } from "@/messages/lv";
 import type { IngredientInput } from "@/lib/schemas";
 import { IngredientForm, blankIngredient } from "./IngredientForm";
 
+export const instant = false;
+
 export default async function IngredientsPage() {
   const { supabase, user } = await requireUser();
   const { data, error } = await supabase

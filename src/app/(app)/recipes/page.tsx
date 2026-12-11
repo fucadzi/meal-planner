@@ -5,6 +5,8 @@ import { btnCls, btnPrimaryCls, inputCls } from "@/components/ui";
 import { SLOT_VALUES } from "@/lib/schemas";
 import { setRecipeActive } from "./actions";
 
+export const instant = false;
+
 export default async function RecipesPage({
   searchParams,
 }: {

@@ -7,6 +7,8 @@ import { rowToEntry } from "@/lib/plans/mapping";
 import { parseSettings } from "@/lib/plans/schemas";
 import { ShoppingList } from "./ShoppingList";
 
+export const instant = false;
+
 export default async function ShoppingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { supabase, user } = await requireUser();
