@@ -3,8 +3,24 @@
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { entryToRow } from "@/lib/plans/mapping";
-import { savePlanInput } from "@/lib/plans/schemas";
+import { z } from "zod";
+import { planName, savePlanInput } from "@/lib/plans/schemas";
 import type { ActionResult } from "@/lib/schemas";
+
+export async function renamePlan(planId: string, name: string): Promise<ActionResult> {
+  const parsed = z.object({ id: z.uuid(), name: planName }).safeParse({ id: planId, name });
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const { supabase, user } = await requireUser();
+  const { data, error } = await supabase
+    .from("meal_plans")
+    .update({ name: parsed.data.name })
+    .eq("id", parsed.data.id)
+    .eq("user_id", user.id)
+    .select("id");
+  if (error || !data || data.length === 0) return { ok: false, error: "notFound" };
+  revalidatePath("/plans");
+  return { ok: true, data: undefined };
+}
 
 /**
  * Persists the editor state: plan-level fields, an upsert of all entries,

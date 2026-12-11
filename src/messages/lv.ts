@@ -106,7 +106,7 @@ export const lv = {
     delete: "Dzēst",
     confirmDelete: "Dzēst šo plānu?",
     form: {
-      startDate: "Sākuma datums",
+      name: "Nosaukums",
       days: "Dienu skaits (1–31)",
       persons: "Personu skaits",
       variety: "Ēdienkartes stils",

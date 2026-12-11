@@ -38,10 +38,11 @@ import { lv } from "@/messages/lv";
 import { btnCls, btnPrimaryCls, errorCls, inputCls } from "@/components/ui";
 import { RecipePreviewButton } from "../../recipes/RecipePreview";
 import { AlternativesSheet } from "./AlternativesSheet";
-import { savePlan } from "./actions";
+import { renamePlan, savePlan } from "./actions";
 
 interface PlanInfo {
   id: string;
+  name: string;
   startDate: string;
   days: number;
   persons: number;
@@ -313,7 +314,24 @@ export function PlanEditor({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{lv.plans.defaultName(snap.startDate)}</h1>
+        <input
+          type="text"
+          aria-label={lv.plans.form.name}
+          className={`${inputCls} !w-auto min-w-0 flex-1 !text-2xl font-semibold`}
+          maxLength={100}
+          defaultValue={plan.name}
+          onBlur={(e) => {
+            const input = e.target;
+            const v = input.value.trim();
+            if (v === "") {
+              input.value = input.defaultValue;
+            } else if (v !== input.defaultValue) {
+              input.defaultValue = v;
+              input.value = v;
+              void renamePlan(plan.id, v);
+            }
+          }}
+        />
         <Link href={`/plans/${plan.id}/shopping`} className={btnPrimaryCls}>
           {lv.shopping.link}
         </Link>
