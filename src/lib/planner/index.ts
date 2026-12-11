@@ -10,3 +10,4 @@ export {
   type GenerateResult,
 } from "./generate";
 export { rankAlternatives, type Alternative, type AlternativesInput } from "./alternatives";
+export { weightsFromVariety } from "./weights";
