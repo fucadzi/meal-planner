@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { lv } from "@/messages/lv";
-import { btnCls, btnPrimaryCls, inputCls } from "@/components/ui";
+import { btnCls, btnPrimaryCls } from "@/components/ui";
 import { SLOT_VALUES } from "@/lib/schemas";
 import { setRecipeActive } from "./actions";
+import { RecipeFilters } from "./RecipeFilters";
 
 export const instant = false;
 
@@ -42,29 +43,12 @@ export default async function RecipesPage({
         </Link>
       </div>
 
-      <form method="get" className="flex flex-wrap items-center gap-2">
-        <input
-          name="q"
-          defaultValue={q}
-          placeholder={lv.recipes.searchPlaceholder}
-          className={`${inputCls} flex-1 sm:max-w-sm`}
-        />
-        <select name="slot" defaultValue={slot} className={`${inputCls} sm:w-auto`}>
-          <option value="">{lv.common.all}</option>
-          {SLOT_VALUES.map((s) => (
-            <option key={s} value={s}>
-              {lv.slots[s]}
-            </option>
-          ))}
-        </select>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="inactive" value="1" defaultChecked={!!inactive} />
-          {lv.recipes.showInactive}
-        </label>
-        <button type="submit" className={btnCls}>
-          {lv.common.search}
-        </button>
-      </form>
+      <RecipeFilters
+        q={q}
+        slot={slot}
+        inactive={!!inactive}
+        slots={SLOT_VALUES.map((s) => ({ value: s, label: lv.slots[s] }))}
+      />
 
       {shown.length === 0 ? (
         <p className="text-zinc-500">{lv.recipes.empty}</p>
