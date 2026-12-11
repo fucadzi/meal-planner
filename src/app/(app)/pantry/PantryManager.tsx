@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { ExpiryStatus } from "@/lib/pantry/stock";
 import { lv } from "@/messages/lv";
+import { Autocomplete } from "@/components/Autocomplete";
 import { btnCls, btnPrimaryCls, errorCls, inputCls } from "@/components/ui";
 import { deletePantryItem, savePantryItem } from "./actions";
 
@@ -152,14 +153,13 @@ export function PantryManager({ items, options }: { items: PantryView[]; options
   return (
     <div className="flex flex-col gap-4">
       <form onSubmit={add} className="flex flex-wrap items-center gap-2 rounded border p-3">
-        <select className={`${inputCls} !w-auto min-w-48`} value={ingredientId} onChange={(e) => setIngredientId(e.target.value)}>
-          <option value="">{lv.recipes.ingredientRow.choose}</option>
-          {options.map((o) => (
-            <option key={o.id} value={o.id}>
-              {o.name}
-            </option>
-          ))}
-        </select>
+        <Autocomplete
+          className="min-w-48"
+          options={options}
+          value={ingredientId}
+          onChange={setIngredientId}
+          placeholder={lv.recipes.ingredientRow.choose}
+        />
         <input
           className={`${inputCls} !w-24`}
           inputMode="decimal"
