@@ -23,7 +23,7 @@ export default async function NewPlanPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold">{lv.plans.new}</h1>
-      <NewPlanForm defaultName={lv.plans.defaultName(new Date().toISOString().slice(0, 10))} recipes={data} />
+      <NewPlanForm defaultName={lv.plans.defaultName(new Date().toISOString().slice(0, 10))} recipes={data} ingredients={ingredients} />
     </>
   );
 }
