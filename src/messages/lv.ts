@@ -53,6 +53,8 @@ export const lv = {
     disable: "Atslēgt",
     enable: "Ieslēgt",
     empty: "Nav recepšu, kas atbilst filtram.",
+    preview: "Skatīt",
+    previewFailed: "Neizdevās ielādēt recepti.",
     fields: {
       title: "Nosaukums",
       slots: "Ēdienreizes",
