@@ -35,7 +35,6 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
   const data = await loadPlannerData(supabase, user.id);
   const ingredients = new Map(data.ingredients.map((i) => [i.id, i]));
   const pantry = toPantryStock(await loadPantry(supabase, user.id), ingredients, startDate);
-  const excluded = new Set(input.excluded);
   const seed = Math.floor(Math.random() * 2 ** 31);
 
   const requiredSet = new Set(input.required);
