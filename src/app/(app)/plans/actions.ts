@@ -18,7 +18,7 @@ export interface CreatePlanState {
 
 export async function createPlan(_prev: CreatePlanState, formData: FormData): Promise<CreatePlanState> {
   const parsed = createPlanInput.safeParse({
-    start_date: formData.get("start_date"),
+    name: formData.get("name"),
     days: Number(formData.get("days")),
     persons: Number(formData.get("persons")),
     variety: Number(formData.get("variety")) / 100,
@@ -27,10 +27,11 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
   if (!parsed.success) return { error: lv.errors.invalid };
   const input = parsed.data;
 
+  const startDate = new Date().toISOString().slice(0, 10);
   const { supabase, user } = await requireUser();
   const data = await loadPlannerData(supabase, user.id);
   const ingredients = new Map(data.ingredients.map((i) => [i.id, i]));
-  const pantry = toPantryStock(await loadPantry(supabase, user.id), ingredients, input.start_date);
+  const pantry = toPantryStock(await loadPantry(supabase, user.id), ingredients, startDate);
   const excluded = new Set(input.excluded);
   const seed = Math.floor(Math.random() * 2 ** 31);
 
@@ -50,7 +51,8 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
     .from("meal_plans")
     .insert({
       user_id: user.id,
-      start_date: input.start_date,
+      name: input.name,
+      start_date: startDate,
       days: input.days,
       persons: input.persons,
       status: "draft",

@@ -13,10 +13,10 @@ export interface RecipeChoice {
 const initial: CreatePlanState = {};
 
 export function NewPlanForm({
-  defaultStartDate,
+  defaultName,
   recipes,
 }: {
-  defaultStartDate: string;
+  defaultName: string;
   recipes: RecipeChoice[];
 }) {
   const [state, action, pending] = useActionState(createPlan, initial);
@@ -26,8 +26,8 @@ export function NewPlanForm({
   return (
     <form action={action} className="flex max-w-xl flex-col gap-4">
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">{f.startDate}</span>
-        <input type="date" name="start_date" defaultValue={defaultStartDate} required className={inputCls} />
+        <span className="text-sm font-medium">{f.name}</span>
+        <input type="text" name="name" defaultValue={defaultName} maxLength={100} required className={inputCls} />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="flex flex-col gap-1">

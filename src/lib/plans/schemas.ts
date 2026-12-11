@@ -23,8 +23,10 @@ export function parseSettings(raw: unknown): PlanSettings {
   });
 }
 
+export const planName = z.string().trim().min(1).max(100);
+
 export const createPlanInput = z.object({
-  start_date: dateStr,
+  name: planName,
   days: z.number().int().min(1).max(31),
   persons: z.number().int().min(1).max(20),
   variety: z.number().min(0).max(1),

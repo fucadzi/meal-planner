@@ -4,6 +4,7 @@ import { loadPantry } from "@/lib/pantry/load";
 import { loadPlannerData } from "@/lib/plans/load";
 import { rowToEntry } from "@/lib/plans/mapping";
 import { parseSettings } from "@/lib/plans/schemas";
+import { lv } from "@/messages/lv";
 import { PlanEditor } from "./PlanEditor";
 
 export const instant = false;
@@ -28,6 +29,7 @@ export default async function PlanPage({ params }: { params: Promise<{ id: strin
     <PlanEditor
       plan={{
         id: plan.id,
+        name: plan.name ?? lv.plans.defaultName(plan.start_date),
         startDate: plan.start_date,
         days: plan.days,
         persons: plan.persons,
