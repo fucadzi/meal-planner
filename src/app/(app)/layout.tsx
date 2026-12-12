@@ -35,6 +35,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </form>
       </header>
       <main className="flex flex-1 flex-col gap-4">{children}</main>
+      <footer className="flex h-[50px] shrink-0 items-center justify-center border-t text-sm text-zinc-500">
+        {lv.appName}
+      </footer>
     </div>
   );
 }
