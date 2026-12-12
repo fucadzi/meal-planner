@@ -186,7 +186,7 @@ export const lv = {
     title: "Iepirkumu saraksts",
     link: "Iepirkumu saraksts",
     back: "Atpakaļ uz plānu",
-    packagesShort: "iepak.",
+    packagesShort: "vien.",
     others: "Citi",
     staples: "Pārbaudi, vai mājās ir",
     noLongerNeeded: "Vairs nav vajadzīgs",

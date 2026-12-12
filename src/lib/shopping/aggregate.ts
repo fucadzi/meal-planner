@@ -63,6 +63,8 @@ export interface AggregateInput {
 }
 
 const EPS = 1e-9;
+/** Fraction of a package (of the last one) below which we round down instead of up. */
+const SMALL_OVERFLOW = 0.1;
 
 export const categoryRank = (category: string): number => {
   const i = (CATEGORY_ORDER as readonly string[]).indexOf(category);
@@ -127,7 +129,13 @@ export function aggregate(input: AggregateInput): ShoppingItem[] {
     const fromPantry = Math.min(pantryQty, qty);
     const toBuy = Math.max(0, qty - fromPantry);
     const pkg = ing.packageSize !== null && ing.packageSize > 0 ? ing.packageSize : null;
-    const packages = ing.isPantryStaple || pkg === null ? null : (packagesById.get(id) ?? 0);
+    let packages = ing.isPantryStaple || pkg === null ? null : (packagesById.get(id) ?? 0);
+    if (packages !== null && pkg !== null) {
+      // Overflowing a package only slightly: buy one fewer instead of rounding up.
+      const ratio = toBuy / pkg;
+      const whole = Math.floor(ratio + EPS);
+      if (whole >= 1 && packages > whole && ratio - whole <= SMALL_OVERFLOW) packages = whole;
+    }
     const leftover =
       packages !== null && pkg !== null && packages > 0 ? Math.max(0, packages * pkg - toBuy) : null;
     items.push({
