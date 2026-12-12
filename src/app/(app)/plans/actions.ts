@@ -41,13 +41,17 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
   const excludedIngredients = new Set(input.excludeIngredients);
   const usesIngredient = (r: (typeof data.recipes)[number], ids: Set<string>): boolean =>
     r.ingredients.some((ri) => !ri.isOptional && ids.has(ri.ingredientId));
+  // Excluded products also match optional ingredients: the recipe would still show them.
+  const usesExcluded = (r: (typeof data.recipes)[number]): boolean =>
+    r.ingredients.some((ri) => excludedIngredients.has(ri.ingredientId));
 
-  // Recipes with an excluded product are excluded too (explicitly required recipes win).
+  // Recipes with an excluded product are always excluded; otherwise required recipes win
+  // over explicitly excluded recipes.
   const excludedIds = new Set(input.excluded);
-  for (const r of data.recipes) {
-    if (!requiredSet.has(r.id) && usesIngredient(r, excludedIngredients)) excludedIds.add(r.id);
-  }
   for (const id of requiredSet) excludedIds.delete(id);
+  for (const r of data.recipes) {
+    if (usesExcluded(r)) excludedIds.add(r.id);
+  }
 
   const available = data.recipes.filter((r) => !excludedIds.has(r.id));
   const required = new Set([...requiredSet].filter((id) => available.some((r) => r.id === id)));

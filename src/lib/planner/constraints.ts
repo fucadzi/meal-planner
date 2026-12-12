@@ -4,6 +4,13 @@ export const WINDOW_DAYS = 7;
 export const MAX_PER_WINDOW = 3;
 export const MAX_CONSECUTIVE_DAYS = 3;
 
+/** Short plans repeat less: <=2 days no repeats, <=4 days at most 2 uses. */
+export function maxPerWindow(days: number): number {
+  if (days <= 2) return 1;
+  if (days <= 4) return 2;
+  return MAX_PER_WINDOW;
+}
+
 export type PlacementViolationKind = "same_day_repeat" | "window_limit" | "consecutive_days";
 export type ViolationKind =
   | PlacementViolationKind
@@ -68,7 +75,7 @@ export function placementViolation(
   for (let w = lo; w <= hi; w++) {
     let sum = 1;
     for (let d = w; d < Math.min(w + WINDOW_DAYS, days); d++) sum += at(d);
-    if (sum > MAX_PER_WINDOW) return "window_limit";
+    if (sum > maxPerWindow(days)) return "window_limit";
   }
 
   let run = 1;
@@ -101,7 +108,7 @@ export function recipeCountViolations(
     let sum = 0;
     for (let d = w; d < Math.min(w + WINDOW_DAYS, days); d++) {
       sum += arr[d] ?? 0;
-      if ((arr[d] ?? 0) > 0 && sum > MAX_PER_WINDOW) add("window_limit", d);
+      if ((arr[d] ?? 0) > 0 && sum > maxPerWindow(days)) add("window_limit", d);
     }
   }
 
