@@ -8,6 +8,46 @@ import { createPlan, type CreatePlanState } from "../actions";
 export interface RecipeChoice {
   id: string;
   title: string;
+  dish_type: "soup" | "snack" | "main";
+}
+
+type Group = RecipeChoice["dish_type"];
+const GROUPS: { key: Group; label: string }[] = [
+  { key: "soup", label: lv.dishTypes.soup + "s" },
+  { key: "snack", label: lv.dishTypes.snack + "s" },
+  { key: "main", label: lv.dishTypes.main },
+];
+
+function groupOf(r: RecipeChoice): Group {
+  return r.dish_type;
+}
+
+function GroupedRecipes({ recipes, name }: { recipes: RecipeChoice[]; name: string }) {
+  return (
+    <div className="mt-2 flex flex-col gap-3">
+      {GROUPS.map((g) => {
+        const items = recipes.filter((r) => groupOf(r) === g.key);
+        if (items.length === 0) return null;
+        return (
+          <fieldset key={g.key} className="rounded border bg-zinc-50 p-2 dark:bg-zinc-900">
+            <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-zinc-600">
+              {g.label} ({items.length})
+            </legend>
+            <ul className="grid gap-1 sm:grid-cols-2">
+              {items.map((r) => (
+                <li key={r.id}>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name={name} value={r.id} />
+                    {r.title}
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        );
+      })}
+    </div>
+  );
 }
 
 const initial: CreatePlanState = {};
@@ -58,29 +98,11 @@ export function NewPlanForm({
       </label>
       <details className="rounded border p-3">
         <summary className="cursor-pointer text-sm font-medium">{f.exclude}</summary>
-        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-          {recipes.map((r) => (
-            <li key={r.id}>
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="excluded" value={r.id} />
-                {r.title}
-              </label>
-            </li>
-          ))}
-        </ul>
+        <GroupedRecipes recipes={recipes} name="excluded" />
       </details>
       <details className="rounded border p-3">
         <summary className="cursor-pointer text-sm font-medium">{f.require}</summary>
-        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-          {recipes.map((r) => (
-            <li key={r.id}>
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="required" value={r.id} />
-                {r.title}
-              </label>
-            </li>
-          ))}
-        </ul>
+        <GroupedRecipes recipes={recipes} name="required" />
       </details>
       <details className="rounded border p-3">
         <summary className="cursor-pointer text-sm font-medium">{f.includeProducts}</summary>

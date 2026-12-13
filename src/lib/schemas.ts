@@ -5,6 +5,7 @@ export const CATEGORY_VALUES = [
   "vegetables", "fruit_berries", "dairy", "meat_fish", "eggs", "grains_bread",
   "legumes", "nuts_seeds", "canned", "frozen", "sauces", "pantry",
 ] as const;
+export const DISH_TYPES = ["soup", "snack", "main"] as const;
 export const BASE_UNITS = ["g", "ml", "pcs"] as const;
 
 export const recipeIngredientInput = z.object({
@@ -22,6 +23,7 @@ export const recipeInput = z
     id: z.uuid().nullable(),
     title: z.string().trim().min(1, "Norādi nosaukumu").max(200),
     slots: z.array(z.enum(SLOT_VALUES)).min(1, "Izvēlies vismaz vienu ēdienreizi"),
+    dish_type: z.enum(DISH_TYPES),
     instructions: z.string().nullable(),
     notes: z.string().nullable(),
     prep_ahead: z.boolean(),

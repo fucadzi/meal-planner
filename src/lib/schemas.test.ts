@@ -7,6 +7,7 @@ const validRecipe = {
   id: null,
   title: "Tests",
   slots: ["lunch"],
+  dish_type: "main",
   instructions: null,
   notes: null,
   prep_ahead: false,

@@ -570,6 +570,7 @@ export type Database = {
         Row: {
           batch_cookable: boolean
           created_at: string
+          dish_type: Database["public"]["Enums"]["dish_type"]
           id: string
           instructions: string | null
           is_active: boolean
@@ -585,6 +586,7 @@ export type Database = {
         Insert: {
           batch_cookable?: boolean
           created_at?: string
+          dish_type?: Database["public"]["Enums"]["dish_type"]
           id?: string
           instructions?: string | null
           is_active?: boolean
@@ -599,6 +601,7 @@ export type Database = {
         Update: {
           batch_cookable?: boolean
           created_at?: string
+          dish_type?: Database["public"]["Enums"]["dish_type"]
           id?: string
           instructions?: string | null
           is_active?: boolean
@@ -709,6 +712,7 @@ export type Database = {
       }
     }
     Enums: {
+      dish_type: "soup" | "snack" | "main"
       ingredient_category:
         | "vegetables"
         | "fruit_berries"
@@ -857,6 +861,7 @@ export const Constants = {
   },
   public: {
     Enums: {
+      dish_type: ["soup", "snack", "main"],
       ingredient_category: [
         "vegetables",
         "fruit_berries",

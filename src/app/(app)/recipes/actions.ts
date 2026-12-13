@@ -13,6 +13,7 @@ export async function saveRecipe(input: unknown): Promise<ActionResult<{ id: str
   const row = {
     title: v.title,
     slots: v.slots,
+    dish_type: v.dish_type,
     instructions: v.instructions || null,
     notes: v.notes || null,
     prep_ahead: v.prep_ahead,
