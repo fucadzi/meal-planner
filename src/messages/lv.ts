@@ -28,6 +28,11 @@ export const lv = {
     dinner: "Vakariņas",
     snack: "Uzkoda",
   },
+  dishTypes: {
+    soup: "Zupa",
+    snack: "Uzkoda",
+    main: "Pamatēdiens",
+  },
   categories: {
     vegetables: "Dārzeņi",
     fruit_berries: "Augļi un ogas",
@@ -61,6 +66,7 @@ export const lv = {
       instructions: "Pagatavošana",
       notes: "Piezīmes",
       prepAhead: "Jāgatavo iepriekš",
+      dishType: "Veids",
       batchCookable: "Var gatavot vairākām dienām",
       active: "Aktīva",
       ingredients: "Sastāvdaļas",

@@ -7,6 +7,7 @@ const blank: RecipeInput = {
   id: null,
   title: "",
   slots: [],
+  dish_type: "main",
   instructions: null,
   notes: null,
   prep_ahead: false,

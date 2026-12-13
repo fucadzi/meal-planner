@@ -24,6 +24,7 @@ export default async function EditRecipePage({ params }: { params: Promise<{ id:
     id: recipe.id,
     title: recipe.title,
     slots: recipe.slots,
+    dish_type: recipe.dish_type,
     instructions: recipe.instructions,
     notes: recipe.notes,
     prep_ahead: recipe.prep_ahead,

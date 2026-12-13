@@ -10,6 +10,7 @@ import { btnCls, btnPrimaryCls, errorCls, inputCls } from "@/components/ui";
 import {
   BASE_UNITS,
   CATEGORY_VALUES,
+  DISH_TYPES,
   SLOT_VALUES,
   recipeInput,
   type IngredientOption,
@@ -181,6 +182,17 @@ export function RecipeForm({
         </div>
         {errors.slots && <span className={errorCls}>{errors.slots.message}</span>}
       </fieldset>
+
+      <label className="flex flex-col gap-1">
+        <span className="text-sm font-medium">{lv.recipes.fields.dishType}</span>
+        <select className={inputCls} {...register("dish_type")}>
+          {DISH_TYPES.map((d) => (
+            <option key={d} value={d}>
+              {lv.dishTypes[d]}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <div className="flex flex-wrap gap-4">
         <label className="flex items-center gap-2">

@@ -30,6 +30,7 @@ export const recipeIngredientSchema = z.object({
 export const recipeSchema = z.object({
   title: z.string().min(1),
   slots: z.array(z.enum(["breakfast", "lunch", "dinner", "snack"])).min(1),
+  dish_type: z.enum(["soup", "snack", "main"]).optional(),
   instructions: z.string().optional(),
   notes: z.string().optional(),
   prep_ahead: z.boolean().optional(),

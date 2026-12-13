@@ -8,7 +8,7 @@ export default async function NewPlanPage() {
   const { supabase, user } = await requireUser();
   const { data, error } = await supabase
     .from("recipes")
-    .select("id, title")
+    .select("id, title, dish_type")
     .eq("user_id", user.id)
     .eq("is_active", true)
     .order("title");
