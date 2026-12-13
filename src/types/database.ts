@@ -712,7 +712,7 @@ export type Database = {
       }
     }
     Enums: {
-      dish_type: "soup" | "snack" | "main"
+      dish_type: "breakfast" | "soup" | "snack" | "main"
       ingredient_category:
         | "vegetables"
         | "fruit_berries"
@@ -861,7 +861,7 @@ export const Constants = {
   },
   public: {
     Enums: {
-      dish_type: ["soup", "snack", "main"],
+      dish_type: ["breakfast", "soup", "snack", "main"],
       ingredient_category: [
         "vegetables",
         "fruit_berries",

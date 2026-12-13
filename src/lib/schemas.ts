@@ -5,7 +5,7 @@ export const CATEGORY_VALUES = [
   "vegetables", "fruit_berries", "dairy", "meat_fish", "eggs", "grains_bread",
   "legumes", "nuts_seeds", "canned", "frozen", "sauces", "pantry",
 ] as const;
-export const DISH_TYPES = ["soup", "snack", "main"] as const;
+export const DISH_TYPES = ["breakfast", "soup", "main", "snack"] as const;
 export const BASE_UNITS = ["g", "ml", "pcs"] as const;
 
 export const recipeIngredientInput = z.object({

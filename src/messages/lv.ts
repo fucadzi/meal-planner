@@ -28,7 +28,14 @@ export const lv = {
     dinner: "Vakariņas",
     snack: "Uzkoda",
   },
+  dishGroups: {
+    breakfast: "Brokastis",
+    soup: "Zupas",
+    main: "Pamatēdieni",
+    snack: "Uzkodas",
+  },
   dishTypes: {
+    breakfast: "Brokastis",
     soup: "Zupa",
     snack: "Uzkoda",
     main: "Pamatēdiens",

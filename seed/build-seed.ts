@@ -37,7 +37,7 @@ export function buildSql({ ingredients, recipes }: SeedData): string {
   for (const r of recipes) {
     const rid = uuid(`recipe:${r.title}`);
     const slots = `array[${r.slots.map((s) => `'${s}'`).join(",")}]::meal_slot[]`;
-    const dish = r.dish_type ?? (/zupa|zupu|boršč|buljon/i.test(r.title) ? "soup" : r.slots.every((s) => s === "snack") ? "snack" : "main");
+    const dish = r.dish_type ?? (/zupa|zupu|boršč|buljon/i.test(r.title) ? "soup" : r.slots.every((s) => s === "snack") ? "snack" : r.slots.every((s) => s === "breakfast") ? "breakfast" : "main");
     out.push(
       `insert into recipes (id, user_id, title, slots, instructions, notes, prep_ahead, batch_cookable, is_active, source, dish_type) values ` +
         `('${rid}', null, ${q(r.title)}, ${slots}, ${q(r.instructions)}, ${q(r.notes)}, ${b(r.prep_ahead)}, ${b(r.batch_cookable)}, true, 'uztura_plans', '${dish}');`,
