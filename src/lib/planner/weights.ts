@@ -12,5 +12,6 @@ export function weightsFromVariety(variety: number): ScoreWeights {
     ...DEFAULT_WEIGHTS,
     waste: lerp(12, 3, v),
     adjacentRepeat: lerp(1, 8, v),
+    historyPenalty: lerp(0.5, 3, v),
   };
 }

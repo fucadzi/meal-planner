@@ -7,19 +7,27 @@ export const planSettingsSchema = z.object({
   /** 0 = minimise waste, 1 = more variety. */
   variety: z.number().min(0).max(1),
   excluded: z.array(z.string()),
+  /** Date (YYYY-MM-DD) the user last marked this plan as "in use"; null = never. */
+  usedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
 });
 export type PlanSettings = z.infer<typeof planSettingsSchema>;
 
-export const DEFAULT_SETTINGS: PlanSettings = { variety: 0.25, excluded: [] };
+export const DEFAULT_SETTINGS: PlanSettings = { variety: 0.25, excluded: [], usedAt: null };
 
 export function parseSettings(raw: unknown): PlanSettings {
   const parsed = z
-    .object({ variety: z.number().optional(), excluded: z.array(z.string()).optional() })
+    .object({
+      variety: z.number().optional(),
+      excluded: z.array(z.string()).optional(),
+      usedAt: z.string().optional(),
+    })
     .safeParse(raw);
   if (!parsed.success) return DEFAULT_SETTINGS;
+  const usedAt = planSettingsSchema.shape.usedAt.safeParse(parsed.data.usedAt ?? null);
   return planSettingsSchema.parse({
     variety: parsed.data.variety ?? DEFAULT_SETTINGS.variety,
     excluded: parsed.data.excluded ?? [],
+    usedAt: usedAt.success ? usedAt.data : null,
   });
 }
 

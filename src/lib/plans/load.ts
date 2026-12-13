@@ -1,5 +1,6 @@
 import type { PlannerIngredient, PlannerRecipe } from "@/lib/planner";
 import type { createClient } from "@/lib/supabase/server";
+import { parseSettings } from "./schemas";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 
@@ -13,6 +14,54 @@ export interface PlannerData {
   ingredientNames: Record<string, string>;
   /** Category, base unit and package label per ingredient, for the shopping list. */
   meta: Record<string, { category: string; baseUnit: string; packageLabel: string | null }>;
+}
+
+const HISTORY_HALF_LIFE_DAYS = 14;
+const HISTORY_MAX_AGE_DAYS = 60;
+const DAY_MS = 86_400_000;
+
+/**
+ * Time-decayed recipe usage from plans the user actually used: plans marked "used"
+ * (settings.usedAt) or currently active (start_date). Weight per use halves every
+ * 14 days and is ignored after 60 days. Draft plans never marked as used don't count.
+ */
+export async function loadRecipeHistory(
+  supabase: Db,
+  userId: string,
+  opts: { excludePlanId?: string; now?: Date } = {},
+): Promise<Map<string, number>> {
+  const now = (opts.now ?? new Date()).getTime();
+  const { data: plans, error } = await supabase
+    .from("meal_plans")
+    .select("id, start_date, status, settings")
+    .eq("user_id", userId);
+  if (error) throw new Error(error.message);
+
+  const weights = new Map<string, number>();
+  for (const p of plans) {
+    if (p.id === opts.excludePlanId) continue;
+    const usedAt = parseSettings(p.settings).usedAt;
+    const ref = usedAt ?? (p.status === "active" ? p.start_date : null);
+    if (!ref) continue;
+    const age = Math.max(0, (now - new Date(`${ref}T00:00:00Z`).getTime()) / DAY_MS);
+    if (age > HISTORY_MAX_AGE_DAYS) continue;
+    weights.set(p.id, Math.pow(0.5, age / HISTORY_HALF_LIFE_DAYS));
+  }
+  if (weights.size === 0) return new Map();
+
+  const { data: rows, error: entriesError } = await supabase
+    .from("meal_plan_entries")
+    .select("plan_id, recipe_id")
+    .in("plan_id", [...weights.keys()])
+    .not("recipe_id", "is", null);
+  if (entriesError) throw new Error(entriesError.message);
+
+  const history = new Map<string, number>();
+  for (const row of rows) {
+    if (!row.recipe_id) continue;
+    history.set(row.recipe_id, (history.get(row.recipe_id) ?? 0) + (weights.get(row.plan_id) ?? 0));
+  }
+  return history;
 }
 
 export async function loadPlannerData(supabase: Db, userId: string): Promise<PlannerData> {

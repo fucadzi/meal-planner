@@ -54,6 +54,8 @@ export interface ScoreWeights {
   distinctIngredients: number;
   adjacentRepeat: number;
   batchBonus: number;
+  /** Penalty per (recency-weighted) recent use of a recipe, per placement. */
+  historyPenalty: number;
 }
 
 export const DEFAULT_WEIGHTS: ScoreWeights = {
@@ -61,6 +63,7 @@ export const DEFAULT_WEIGHTS: ScoreWeights = {
   distinctIngredients: 1,
   adjacentRepeat: 2,
   batchBonus: -1,
+  historyPenalty: 1.5,
 };
 
 export interface IngredientReport {
