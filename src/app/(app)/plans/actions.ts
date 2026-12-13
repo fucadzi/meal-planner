@@ -7,7 +7,7 @@ import { loadPantry } from "@/lib/pantry/load";
 import { toPantryStock } from "@/lib/pantry/stock";
 import { generatePlan, weightsFromVariety } from "@/lib/planner";
 import { describePlannerError } from "@/lib/plans/errors";
-import { loadPlannerData } from "@/lib/plans/load";
+import { loadPlannerData, loadRecipeHistory } from "@/lib/plans/load";
 import { entryToRow } from "@/lib/plans/mapping";
 import { createPlanInput } from "@/lib/plans/schemas";
 import { lv } from "@/messages/lv";
@@ -35,6 +35,7 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
   const data = await loadPlannerData(supabase, user.id);
   const ingredients = new Map(data.ingredients.map((i) => [i.id, i]));
   const pantry = toPantryStock(await loadPantry(supabase, user.id), ingredients, startDate);
+  const history = await loadRecipeHistory(supabase, user.id);
   const seed = Math.floor(Math.random() * 2 ** 31);
 
   const requiredSet = new Set(input.required);
@@ -77,6 +78,7 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
     pantry,
     seed,
     weights: weightsFromVariety(input.variety),
+    history,
   });
   if (!result.ok) return { error: describePlannerError(result.error) };
 
@@ -110,6 +112,28 @@ export async function createPlan(_prev: CreatePlanState, formData: FormData): Pr
 
   revalidatePath("/plans");
   redirect(`/plans/${plan.id}`);
+}
+
+/** Marks a plan as used/reused today, so its recipes are de-prioritised in future plans. */
+export async function markPlanUsed(formData: FormData): Promise<void> {
+  const id = formData.get("id");
+  if (typeof id !== "string") return;
+  const { supabase, user } = await requireUser();
+  const { data: plan } = await supabase
+    .from("meal_plans")
+    .select("settings")
+    .eq("id", id)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!plan) return;
+  const current =
+    plan.settings && typeof plan.settings === "object" && !Array.isArray(plan.settings) ? plan.settings : {};
+  await supabase
+    .from("meal_plans")
+    .update({ settings: { ...current, usedAt: new Date().toISOString().slice(0, 10) } })
+    .eq("id", id)
+    .eq("user_id", user.id);
+  revalidatePath("/plans");
 }
 
 export async function deletePlan(formData: FormData): Promise<void> {

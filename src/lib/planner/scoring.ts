@@ -21,6 +21,8 @@ export interface SimContext {
   ingredients: ReadonlyMap<string, PlannerIngredient>;
   pantry: readonly PantryStock[];
   weights: ScoreWeights;
+  /** recipeId -> recency-weighted use count in the user's previous plans. */
+  history?: ReadonlyMap<string, number>;
 }
 
 export interface SimResult extends ScoreReport {
@@ -211,7 +213,15 @@ export function simulate(ctx: SimContext, entries: readonly PlanEntry[]): SimRes
     }
   }
 
+  // --- recently used recipes (across previous plans) ---
+  let historyCost = 0;
+  if (ctx.history && weights.historyPenalty !== 0) {
+    for (const e of active) {
+      historyCost += weights.historyPenalty * (ctx.history.get(e.recipeId as string) ?? 0);
+    }
+  }
+
   const total =
-    weights.waste * totalWaste + weights.distinctIngredients * distinct + adjacency;
+    weights.waste * totalWaste + weights.distinctIngredients * distinct + adjacency + historyCost;
   return { totalWaste, distinctIngredients: distinct, adjacency, total, perIngredient, resolved };
 }

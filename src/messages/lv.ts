@@ -104,6 +104,8 @@ export const lv = {
     defaultName: (date: string) => `Plāns no ${date}`,
     summary: (days: number, persons: number) => `${days} d. · ${persons} pers.`,
     delete: "Dzēst",
+    markUsed: "Izmantot šodien",
+    usedOn: (date: string) => `Izmantots ${date}`,
     confirmDelete: "Dzēst šo plānu?",
     form: {
       name: "Nosaukums",

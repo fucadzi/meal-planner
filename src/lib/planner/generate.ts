@@ -33,6 +33,8 @@ export interface PlannerInput {
   /** Deterministic randomness: same seed => same plan. */
   seed?: number;
   weights?: Partial<ScoreWeights>;
+  /** recipeId -> recency-weighted use count in previous plans (discourages repeats). */
+  history?: Map<string, number>;
   /** Local-search iterations (default 3000). */
   iterations?: number;
 }
@@ -91,6 +93,7 @@ function buildContext(input: PlannerInput): SimContext {
     ingredients: input.ingredients,
     pantry: input.pantry,
     weights: { ...DEFAULT_WEIGHTS, ...input.weights },
+    history: input.history,
   };
 }
 
