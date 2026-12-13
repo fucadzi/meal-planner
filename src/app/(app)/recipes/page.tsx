@@ -74,6 +74,9 @@ export default async function RecipesPage({
                 </div>
               </div>
               <RecipePreviewButton recipeId={r.id} />
+              <Link href={`/recipes/${r.id}`} className={btnCls}>
+                {lv.common.edit}
+              </Link>
               <form action={setRecipeActive}>
                 <input type="hidden" name="id" value={r.id} />
                 <input type="hidden" name="active" value={String(!r.is_active)} />
