@@ -1,6 +1,6 @@
 import { lv } from "@/messages/lv";
 import { categoryRank, type ShoppingItem } from "./aggregate";
-import { formatAmount, formatQty } from "./format";
+import { formatQty } from "./format";
 
 export interface ExtraItem {
   id: string;
@@ -27,7 +27,7 @@ export function toText(
       if (lines.length > 0) lines.push("");
       lines.push((lv.categories as Record<string, string>)[category] ?? category);
     }
-    lines.push(`- ${item.name}: ${formatAmount(item)}`);
+    lines.push(`- ${item.name}: ${formatQty(item.toBuy > 0 ? item.toBuy : item.needed, item.unit)}`);
   }
   const open = extras.filter((e) => !e.checked);
   if (open.length > 0) {
