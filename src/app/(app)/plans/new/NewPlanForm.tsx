@@ -8,14 +8,15 @@ import { createPlan, type CreatePlanState } from "../actions";
 export interface RecipeChoice {
   id: string;
   title: string;
-  dish_type: "soup" | "snack" | "main";
+  dish_type: "breakfast" | "soup" | "snack" | "main";
 }
 
 type Group = RecipeChoice["dish_type"];
 const GROUPS: { key: Group; label: string }[] = [
-  { key: "soup", label: lv.dishTypes.soup + "s" },
-  { key: "snack", label: lv.dishTypes.snack + "s" },
-  { key: "main", label: lv.dishTypes.main },
+  { key: "breakfast", label: lv.dishGroups.breakfast },
+  { key: "soup", label: lv.dishGroups.soup },
+  { key: "main", label: lv.dishGroups.main },
+  { key: "snack", label: lv.dishGroups.snack },
 ];
 
 function groupOf(r: RecipeChoice): Group {
@@ -29,7 +30,7 @@ function GroupedRecipes({ recipes, name }: { recipes: RecipeChoice[]; name: stri
         const items = recipes.filter((r) => groupOf(r) === g.key);
         if (items.length === 0) return null;
         return (
-          <fieldset key={g.key} className="rounded border bg-zinc-50 p-2 dark:bg-zinc-900">
+          <fieldset key={g.key} className="rounded border bg-zinc-50 p-2">
             <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-zinc-600">
               {g.label} ({items.length})
             </legend>

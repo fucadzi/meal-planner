@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { lv } from "@/messages/lv";
 import { btnCls, btnPrimaryCls } from "@/components/ui";
-import { SLOT_VALUES } from "@/lib/schemas";
+import { DISH_TYPES, SLOT_VALUES } from "@/lib/schemas";
 import { setRecipeActive } from "./actions";
 import { RecipeFilters } from "./RecipeFilters";
 import { RecipePreviewButton } from "./RecipePreview";
@@ -19,7 +19,7 @@ export default async function RecipesPage({
 
   const { data: recipes, error } = await supabase
     .from("recipes")
-    .select("id, title, slots, is_active, recipe_ingredients(ingredients(name))")
+    .select("id, title, slots, dish_type, is_active, recipe_ingredients(ingredients(name))")
     .eq("user_id", user.id)
     .order("title");
   if (error) throw new Error(error.message);
@@ -54,8 +54,17 @@ export default async function RecipesPage({
       {shown.length === 0 ? (
         <p className="text-zinc-500">{lv.recipes.empty}</p>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {shown.map((r) => (
+        <div className="flex flex-col gap-5">
+          {DISH_TYPES.map((d) => {
+            const items = shown.filter((r) => r.dish_type === d);
+            if (items.length === 0) return null;
+            return (
+              <section key={d} className="flex flex-col gap-2">
+                <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-600">
+                  {lv.dishGroups[d]} ({items.length})
+                </h2>
+                <ul className="flex flex-col gap-2">
+                  {items.map((r) => (
             <li
               key={r.id}
               className={`flex flex-wrap items-center gap-3 rounded border p-3 ${r.is_active ? "" : "opacity-60"}`}
@@ -82,8 +91,12 @@ export default async function RecipesPage({
                 </button>
               </form>
             </li>
-          ))}
-        </ul>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
       )}
     </>
   );
