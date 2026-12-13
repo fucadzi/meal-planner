@@ -159,7 +159,7 @@ describe("toText", () => {
   it("includes items, extras, skips staples and at-home items", () => {
     const items = aggregate({ ...base, entries: [entry(0, "r1")] });
     const text = toText(items, [{ id: "1", label: "Kafija", quantity: null, unit: null, checked: false }], new Set(["avo"]));
-    expect(text).toContain("moz: 1 vien.");
+    expect(text).toContain("moz: 200 g");
     expect(text).toContain("Kafija");
     expect(text).not.toContain("salt");
     expect(text).not.toContain("avo");

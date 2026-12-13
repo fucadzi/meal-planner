@@ -51,6 +51,38 @@ function GroupedRecipes({ recipes, name }: { recipes: RecipeChoice[]; name: stri
   );
 }
 
+const norm = (s: string) => s.toLocaleLowerCase("lv").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+function IngredientPicker({ ingredients, name }: { ingredients: { id: string; name: string }[]; name: string }) {
+  const [q, setQ] = useState("");
+  const nq = norm(q.trim());
+  return (
+    <div className="mt-2">
+      <input
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.preventDefault();
+        }}
+        placeholder="🔍"
+        aria-label="Search"
+        className={inputCls}
+      />
+      <ul className="mt-2 grid max-h-60 gap-1 overflow-auto sm:grid-cols-2">
+        {ingredients.map((i) => (
+          <li key={i.id} hidden={!!nq && !norm(i.name).includes(nq)}>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name={name} value={i.id} />
+              {i.name}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 const initial: CreatePlanState = {};
 
 export function NewPlanForm({
@@ -107,29 +139,11 @@ export function NewPlanForm({
       </details>
       <details className="rounded border p-3">
         <summary className="cursor-pointer text-sm font-medium">{f.includeProducts}</summary>
-        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-          {ingredients.map((i) => (
-            <li key={i.id}>
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="include_ingredient" value={i.id} />
-                {i.name}
-              </label>
-            </li>
-          ))}
-        </ul>
+        <IngredientPicker ingredients={ingredients} name="include_ingredient" />
       </details>
       <details className="rounded border p-3">
         <summary className="cursor-pointer text-sm font-medium">{f.excludeProducts}</summary>
-        <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-          {ingredients.map((i) => (
-            <li key={i.id}>
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="exclude_ingredient" value={i.id} />
-                {i.name}
-              </label>
-            </li>
-          ))}
-        </ul>
+        <IngredientPicker ingredients={ingredients} name="exclude_ingredient" />
       </details>
       <div className="flex items-center gap-3">
         <button type="submit" className={btnPrimaryCls} disabled={pending}>
